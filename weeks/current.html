@@ -266,8 +266,17 @@
   .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
   .topbar .backlink { margin-bottom: 0; }
   .top-actions { display: flex; align-items: center; gap: 2px; margin-left: auto; }
-  /* Installed app: the archive is not available offline and iPhone has no back button, so hide the link. */
-  .is-app .topbar .backlink { display: none; }
+  /* Installed app: All weeks stays top-left (needs internet). Refresh and theme move into Settings. */
+  .is-app .topbar #refreshBtn, .is-app .topbar #themeBtn { display: none; }
+  .app-tools { display: none; }
+  .is-app .app-tools { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 16px; padding-bottom: 14px; border-bottom: 1px solid var(--hairline); }
+  .app-tools button { display: flex; align-items: center; gap: 8px; padding: 9px 14px; }
+  .app-tools svg { width: 18px; height: 18px; display: block; }
+  .app-tools button.spinning svg { animation: mv-spin 0.9s linear infinite; }
+  /* Installed app: lighter top. No "Scripture Memory" line; passage reference first, dates small beneath. */
+  .is-app header { display: flex; flex-direction: column; align-items: center; }
+  .is-app header .eyebrow { display: none; }
+  .is-app header .dates { order: 1; margin: 6px 0 0; }
   .top-btn {
     width: 38px; height: 38px; border-radius: 10px;
     border: 1px solid transparent; background: transparent; color: var(--ink-soft);
@@ -527,6 +536,10 @@
   </div>
 
   <div class="settings-panel" id="settingsPanel">
+    <div class="app-tools" id="appTools">
+      <button type="button" id="themeBtn2">Switch theme</button>
+      <button type="button" id="refreshBtn2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.13-9.36L23 10"></path></svg><span>Check for new passage</span></button>
+    </div>
     <h2>Text size</h2>
     <p class="hint">Changes the verse text right away.</p>
     <div class="size-row">
@@ -546,11 +559,6 @@
       </div>
       <button class="done-btn" id="doneBtn" type="button">Save</button>
     </div>
-    </div>
-    <div id="prevWeeksBox" class="settings-extra mv-hidden">
-      <h2>Previous weeks</h2>
-      <p class="hint">Needs an internet connection. Past weeks are not saved on this device.</p>
-      <a class="prev-link" id="prevWeeksLink" href="../index.html">Open previous weeks &rarr;</a>
     </div>
     <div id="mineSettings" class="settings-extra mv-hidden">
       <h2>Back up My Verses</h2>
@@ -1236,6 +1244,15 @@ function applyTheme(theme) {
   themeBtn.title = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', theme === 'dark' ? '#1E2328' : '#EAF3FB');
+  syncThemeBtn2(theme);
+}
+// Settings copy of the theme button (installed app). A failure here never affects the page.
+function syncThemeBtn2(theme) {
+  try {
+    var b = document.getElementById('themeBtn2');
+    if (!b) return;
+    b.innerHTML = (theme === 'dark' ? SUN_ICON : MOON_ICON) + '<span>' + (theme === 'dark' ? 'Light theme' : 'Dark theme') + '</span>';
+  } catch (e) {}
 }
 applyTheme(currentTheme());
 themeBtn.addEventListener('click', () => {
@@ -1243,6 +1260,7 @@ themeBtn.addEventListener('click', () => {
   applyTheme(next);
   LS.set('mv-theme', next);
 });
+try { document.getElementById('themeBtn2').addEventListener('click', function () { themeBtn.click(); }); } catch (e) {}
 
 // ----- Verse text size (saved per device; 1 = Medium is the default) -----
 try {
@@ -1360,9 +1378,13 @@ const refreshBtn = document.getElementById('refreshBtn');
 // Archived weeks are copies of this file. Only the real weeks/current.html may refresh itself or be saved offline.
 const IS_CURRENT_PAGE = /\/weeks\/current\.html$/.test(location.pathname);
 // App version shown in Settings. Keep it the same as APP_VERSION in sw.js (a test checks this).
-const APP_VERSION = '1.6.0';
+const APP_VERSION = '1.7.0';
 document.getElementById('appVersion').textContent = 'MemoryVerse · Version ' + APP_VERSION;
 if (!IS_CURRENT_PAGE) refreshBtn.style.display = 'none';
+try { if (!IS_CURRENT_PAGE) document.getElementById('refreshBtn2').style.display = 'none'; } catch (e) {}
+function setRefreshBusy(on) {
+  try { document.getElementById('refreshBtn2').classList.toggle('spinning', on); } catch (e) {}
+}
 async function checkForNewPassage() {
   if (!IS_CURRENT_PAGE) return;
   if (refreshBtn.classList.contains('spinning')) return;
@@ -1371,6 +1393,7 @@ async function checkForNewPassage() {
     return;
   }
   refreshBtn.classList.add('spinning');
+  setRefreshBusy(true);
   try {
     const pageUrl = location.href.split('#')[0].split('?')[0];
     // the mv-refresh parameter tells the service worker to skip its cache and go to the network
@@ -1394,9 +1417,11 @@ async function checkForNewPassage() {
     showToast("Couldn't check right now \u2014 showing the last saved passage");
   } finally {
     refreshBtn.classList.remove('spinning');
+    setRefreshBusy(false);
   }
 }
 refreshBtn.addEventListener('click', checkForNewPassage);
+try { document.getElementById('refreshBtn2').addEventListener('click', checkForNewPassage); } catch (e) {}
 
 // ----- "Install as app" banner -----
 // Chrome only offers installing when the app is installable and not already installed, so the banner
@@ -1446,25 +1471,22 @@ if (IS_CURRENT_PAGE && 'serviceWorker' in navigator) {
 }
 
 /* =========================================================
-   PREVIOUS WEEKS link (installed app only, This week tab only).
+   ALL WEEKS link, top left (installed app only).
    The all-weeks page and archive pages are never saved offline: they load from the internet.
    ========================================================= */
 try {
 (function () {
-  var box = document.getElementById('prevWeeksBox');
-  var link = document.getElementById('prevWeeksLink');
-  if (!box || !link) return;
-  if (!IS_CURRENT_PAGE || !document.documentElement.classList.contains('is-app')) return;
+  var link = document.querySelector('.topbar .backlink');
+  if (!link) return;
+  if (!document.documentElement.classList.contains('is-app')) return;
   link.addEventListener('click', function (e) {
     if (navigator.onLine === false) {
       e.preventDefault();
-      showToast("You're offline. Previous weeks need internet.");
+      showToast("You're offline. All weeks needs internet.");
     }
   });
-  box.dataset.on = '1';
-  box.classList.remove('mv-hidden');
 })();
-} catch (err) { console.warn('Previous weeks link is unavailable:', err); }
+} catch (err) { console.warn('All weeks link is unavailable:', err); }
 
 /* =========================================================
    MY VERSES (installed app only): paste your own verse, saved on this device.
@@ -1477,7 +1499,7 @@ try {
   var weekView = document.getElementById('weekView');
   var mineView = document.getElementById('mineView');
   var weekSettings = document.getElementById('weekSettings');
-  var prevBox = document.getElementById('prevWeeksBox');
+  var allWeeks = document.querySelector('.topbar .backlink');
   var mineSettings = document.getElementById('mineSettings');
   var backupBtn = document.getElementById('backupBtn');
   var restoreBtn = document.getElementById('restoreBtn');
@@ -1724,7 +1746,7 @@ try {
     mineView.classList.toggle('mv-hidden', !mine);
     weekSettings.classList.toggle('mv-hidden', mine);
     mineSettings.classList.toggle('mv-hidden', !mine);
-    if (prevBox && prevBox.dataset.on) prevBox.classList.toggle('mv-hidden', mine);
+    if (allWeeks) allWeeks.classList.toggle('mv-hidden', mine);
     Array.prototype.forEach.call(modeBtns, function (b) {
       var on = b.getAttribute('data-mode') === (mine ? 'mine' : 'week');
       b.classList.toggle('active', on);
