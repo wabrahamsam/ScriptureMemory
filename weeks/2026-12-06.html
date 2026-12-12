@@ -1,0 +1,2305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scripture Memory — Philippians 4:11-13</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#EAF3FB">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('mv-theme');
+    if (!t) { t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'; }
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+  try {
+    var z = localStorage.getItem('mv-size');
+    if (z === '0' || z === '1' || z === '2' || z === '3') document.documentElement.setAttribute('data-vsize', z);
+  } catch (e) {}
+  try {
+    if (navigator.standalone || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)) { document.documentElement.classList.add('is-app'); }
+  } catch (e) {}
+})();
+</script>
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="MemoryVerse">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Source+Sans+3:wght@400;500;600;700&family=Noto+Serif+Tamil:wght@400;600&family=Noto+Sans+Malayalam:wght@400;600&family=Noto+Serif+Devanagari:wght@400;600&family=Noto+Serif+Telugu:wght@400;600&family=Noto+Serif+Kannada:wght@400;600&family=Noto+Serif+Oriya:wght@400;600&family=Noto+Serif+Hebrew:wght@400;600&family=Noto+Serif:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #EAF3FB;
+    --paper-raised: #F9FCFF;
+    --ink: #22364A;
+    --ink-soft: #587087;
+    --accent: #2F6498;
+    --accent-soft: #9CC3E6;
+    --verdigris: #1F6F5C;
+    --app-blue: #3E6B96;
+    --hairline: #D3E3F1;
+    --hairline-strong: #C3D8EA;
+
+    --tint-en: #3E6B96;
+    --tint-ta: #A8763F;
+    --tint-ml: #1F6F5C;
+    --tint-hi: #6E5A8C;
+    --tint-te: #B0654A;
+    --tint-kn: #4D7A8C;
+    --tint-or: #8C7A2E;
+
+    --font-display: 'Source Serif 4', Georgia, serif;
+    --font-body: 'Source Sans 3', system-ui, sans-serif;
+    --font-ta: 'Noto Serif Tamil', serif;
+    --font-ml: 'Noto Sans Malayalam', sans-serif;
+    --font-hi: 'Noto Serif Devanagari', serif;
+    --font-te: 'Noto Serif Telugu', serif;
+    --font-kn: 'Noto Serif Kannada', serif;
+    --font-or: 'Noto Serif Oriya', serif;
+  }
+
+  :root[data-theme="dark"] {
+    --paper: #1E2328;
+    --paper-raised: #262C33;
+    --ink: #EAE6DD;
+    --ink-soft: #A8A199;
+    --accent: #C9A57E;
+    --accent-soft: #8B5E3C;
+    --verdigris: #5FB89C;
+    --app-blue: #8FB4D9;
+    --hairline: #3A4049;
+    --hairline-strong: #454C56;
+
+    --tint-en: #C9A57E;
+    --tint-ta: #D4A56B;
+    --tint-ml: #5FB89C;
+    --tint-hi: #B8A0D9;
+    --tint-te: #E09070;
+    --tint-kn: #7FB8CC;
+    --tint-or: #D4BF5E;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
+  body {
+    background-image: radial-gradient(circle at 15% 0%, rgba(62,107,150,0.08), transparent 45%),
+                       radial-gradient(circle at 85% 100%, rgba(143,180,217,0.12), transparent 45%);
+    min-height: 100vh;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 28px 18px 90px; }
+
+  .backlink { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-soft); text-decoration: none; font-size: 13.5px; font-weight: 500; margin-bottom: 18px; }
+  .backlink:hover { color: var(--accent); }
+
+  header { text-align: center; margin-bottom: 22px; }
+  .eyebrow { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 6px; }
+  .dates { font-size: 13px; color: var(--ink-soft); margin-bottom: 14px; }
+  h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(26px, 6vw, 38px); margin: 0; letter-spacing: -0.01em; }
+
+  /* ---------- Tabs ---------- */
+  .tabs { display: flex; justify-content: center; gap: 6px; margin: 24px 0 26px; flex-wrap: wrap; }
+  .tab {
+    font-family: var(--font-body); font-weight: 600; font-size: 13.5px;
+    border: 1px solid var(--hairline-strong); background: var(--paper-raised); color: var(--ink-soft);
+    padding: 9px 18px; border-radius: 20px; cursor: pointer; transition: all 0.15s;
+  }
+  .tab:hover { border-color: var(--accent); color: var(--accent); }
+  .tab.active { background: var(--ink); color: var(--paper-raised); border-color: var(--ink); }
+  .tab.only { cursor: default; }
+  .tab.only:hover { border-color: var(--hairline-strong); color: var(--ink-soft); }
+
+  /* ---------- Verse card ---------- */
+  .version-panel { display: none; }
+  .version-panel.active { display: block; }
+
+  .card {
+    background: var(--paper-raised);
+    border: 1px solid var(--hairline);
+    border-radius: 16px;
+    padding: 30px 30px 26px;
+    box-shadow: 0 1px 2px rgba(34,54,74,0.04), 0 8px 24px -16px rgba(34,54,74,0.18);
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .card-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+    margin-bottom: 18px; padding-bottom: 16px; border-bottom: 1px solid var(--hairline);
+  }
+  .card-head .ref { font-family: var(--font-display); font-weight: 700; font-size: 21px; }
+  .card-head .version-tag { font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); background: rgba(47,100,152,0.08); padding: 5px 11px; border-radius: 20px; }
+
+  .lang-block { padding: 14px 0; border-top: 1px solid var(--hairline); margin-bottom: 2px; max-width: 100%; }
+  .lang-block:first-of-type { border-top: none; padding-top: 4px; }
+  .lang-block.nkjv, .lang-block.esv { --lang-tint: var(--tint-en); --lang-tint-bg: #E3EEF8; }
+  .lang-block.ta { --lang-tint: var(--tint-ta); --lang-tint-bg: #F4EBDF; }
+  .lang-block.ml { --lang-tint: var(--tint-ml); --lang-tint-bg: #E3EDE9; }
+  .lang-block.hi { --lang-tint: var(--tint-hi); --lang-tint-bg: #EBE6F0; }
+  .lang-block.te { --lang-tint: var(--tint-te); --lang-tint-bg: #F5E8E2; }
+  .lang-block.kn { --lang-tint: var(--tint-kn); --lang-tint-bg: #E5EDF0; }
+  .lang-block.or { --lang-tint: var(--tint-or); --lang-tint-bg: #F1EDDD; }
+
+  .lang-header { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .lang-icons { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+  .lang-ref {
+    font-family: var(--font-display); font-style: italic; font-weight: 600;
+    font-size: 13px; color: var(--ink-soft); display: block; margin-bottom: 8px;
+  }
+  .lang-tag {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--lang-tint, var(--ink-soft));
+    background: var(--lang-tint-bg, #E3EEF8);
+    padding: 4px 10px; border-radius: 20px;
+  }
+  .verse-text { width: 100%; font-size: calc(18px * var(--vscale, 1)); line-height: 1.7; color: var(--ink); margin: 0; overflow-wrap: break-word; word-wrap: break-word; word-break: normal; }
+  .verse-text.en { hyphens: auto; -webkit-hyphens: auto; }
+
+  .lang-share-btn {
+    flex-shrink: 0;
+    width: 34px; height: 34px; border-radius: 9px;
+    border: 1px solid transparent; background: transparent;
+    color: var(--ink-soft); opacity: 0.6;
+    display: flex; align-items: center; justify-content: center;
+    padding: 0; cursor: pointer;
+    transition: opacity 0.15s, background 0.15s, color 0.15s;
+  }
+  .lang-share-btn:hover { opacity: 1; background: rgba(47,100,152,0.08); color: var(--accent); }
+  .lang-share-btn svg { width: 17px; height: 17px; display: block; }
+
+  .lang-practice-btn {
+    flex-shrink: 0;
+    width: 34px; height: 34px; border-radius: 9px;
+    border: 1px solid transparent; background: transparent;
+    color: var(--ink-soft); opacity: 0.6;
+    display: flex; align-items: center; justify-content: center;
+    padding: 0; cursor: pointer;
+    transition: opacity 0.15s, background 0.15s, color 0.15s;
+  }
+  .lang-practice-btn:hover { opacity: 1; background: rgba(31,111,92,0.08); color: var(--verdigris); }
+  .lang-practice-btn.active {
+    opacity: 1;
+    background: rgba(31,111,92,0.12);
+    color: var(--verdigris);
+    border: 1px solid rgba(31,111,92,0.35);
+  }
+  .lang-practice-btn svg { width: 19px; height: 19px; display: block; }
+
+  .lang-voice-btn {
+    flex-shrink: 0;
+    width: 34px; height: 34px; border-radius: 9px;
+    border: 1px solid transparent; background: transparent;
+    color: var(--ink-soft); opacity: 0.6;
+    display: flex; align-items: center; justify-content: center;
+    padding: 0; cursor: pointer;
+    transition: opacity 0.15s, background 0.15s, color 0.15s;
+  }
+  .lang-voice-btn:hover { opacity: 1; background: rgba(47,100,152,0.08); color: var(--accent); }
+  .lang-voice-btn.active {
+    opacity: 1;
+    background: rgba(47,100,152,0.12);
+    color: var(--accent);
+    border: 1px solid rgba(47,100,152,0.35);
+  }
+  .lang-voice-btn.unavailable { opacity: 0.25; cursor: not-allowed; }
+  .lang-voice-btn.unavailable:hover { opacity: 0.25; background: transparent; color: var(--ink-soft); }
+  .lang-voice-btn svg { width: 19px; height: 19px; display: block; }
+
+  .word-blank {
+    display: inline-block;
+    min-width: 2.4em;
+    border-bottom: 2px solid var(--lang-tint, var(--accent-soft));
+    cursor: pointer;
+    user-select: none;
+    color: transparent;
+    transition: color 0.1s;
+  }
+  .word-blank.revealed {
+    color: var(--ink);
+    cursor: default;
+    border-bottom-color: transparent;
+  }
+  .word-blank:not(.revealed):hover {
+    background: rgba(31,111,92,0.07);
+  }
+  .verse-text.en { font-family: var(--font-display); font-size: calc(18px * var(--vscale, 1)); }
+  .verse-text.ta { font-family: var(--font-ta); font-size: calc(18.5px * var(--vscale, 1)); line-height: 1.85; }
+  .verse-text.ml { font-family: var(--font-ml); font-size: calc(18.5px * var(--vscale, 1)); line-height: 1.9; }
+  .verse-text.hi { font-family: var(--font-hi); font-size: calc(18.5px * var(--vscale, 1)); line-height: 1.85; }
+  .verse-text.te { font-family: var(--font-te); font-size: calc(18.5px * var(--vscale, 1)); line-height: 1.85; }
+  .verse-text.kn { font-family: var(--font-kn); font-size: calc(18.5px * var(--vscale, 1)); line-height: 1.85; }
+  .verse-text.or { font-family: var(--font-or); font-size: calc(18.5px * var(--vscale, 1)); line-height: 1.85; }
+  .verse-text .vline { display: block; }
+  .verse-text .vline + .vline { margin-top: 6px; }
+
+  .card-foot { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--hairline); text-align: center; font-size: 11.5px; color: var(--ink-soft); letter-spacing: 0.02em; }
+
+  /* ---------- Actions ---------- */
+  .actions { display: flex; justify-content: center; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+  button { font-family: var(--font-body); font-weight: 600; font-size: 13.5px; border: 1px solid var(--hairline-strong); background: var(--paper-raised); color: var(--ink); padding: 10px 18px; border-radius: 8px; cursor: pointer; transition: all 0.15s; }
+  button:hover { border-color: var(--accent); color: var(--accent); }
+  button.primary { background: var(--ink); color: var(--paper-raised); border-color: var(--ink); }
+  button.primary:hover { background: var(--accent); border-color: var(--accent); color: white; }
+  button:disabled { opacity: 0.6; cursor: wait; }
+
+  footer.page-footer { text-align: center; margin-top: 46px; padding-top: 18px; border-top: 1px solid var(--hairline); color: var(--ink-soft); font-size: 12px; }
+
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(10px);
+    background: var(--ink); color: var(--paper); padding: 10px 18px; border-radius: 8px;
+    font-size: 13px; font-weight: 500; opacity: 0; pointer-events: none; transition: opacity 0.25s, transform 0.25s; z-index: 100;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 480px) {
+    .wrap { padding: 28px 10px 90px; }
+    .card { padding: 18px 14px 16px; }
+  }
+
+  /* ---------- Verse text size (Settings > Text size). Medium is the default. ---------- */
+  :root[data-vsize="0"] { --vscale: 0.9; }
+  :root[data-vsize="2"] { --vscale: 1.15; }
+  :root[data-vsize="3"] { --vscale: 1.3; }
+
+  /* ---------- App controls (top bar + settings) ---------- */
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+  .topbar .backlink { margin-bottom: 0; }
+  .top-actions { display: flex; align-items: center; gap: 2px; margin-left: auto; }
+  /* Installed app: All weeks stays top-left (needs internet). Refresh and theme move into Settings. */
+  .is-app .topbar #refreshBtn, .is-app .topbar #themeBtn { display: none; }
+  .app-tools { display: none; }
+  .is-app .app-tools { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 16px; padding-bottom: 14px; border-bottom: 1px solid var(--hairline); }
+  .app-tools button { display: flex; align-items: center; gap: 8px; padding: 9px 14px; }
+  .app-tools svg { width: 18px; height: 18px; display: block; }
+  .app-tools button.spinning svg { animation: mv-spin 0.9s linear infinite; }
+  /* Installed app: lighter top. No "Scripture Memory" line; passage reference first, dates small beneath. */
+  .is-app header { display: flex; flex-direction: column; align-items: center; }
+  .is-app header .eyebrow { display: none; }
+  .is-app header .dates { order: 1; margin: 6px 0 0; }
+  .top-btn {
+    width: 38px; height: 38px; border-radius: 10px;
+    border: 1px solid transparent; background: transparent; color: var(--ink-soft);
+    display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .top-btn:hover { background: rgba(62,107,150,0.10); color: var(--app-blue); border-color: transparent; }
+  .top-btn[aria-expanded="true"] { background: rgba(62,107,150,0.14); color: var(--app-blue); border-color: rgba(62,107,150,0.35); }
+  .top-btn svg { width: 20px; height: 20px; display: block; }
+  .top-btn.spinning svg { animation: mv-spin 0.9s linear infinite; }
+  @keyframes mv-spin { to { transform: rotate(360deg); } }
+
+  .settings-panel {
+    display: none; background: var(--paper-raised); border: 1px solid var(--hairline);
+    border-radius: 14px; padding: 16px 18px 12px; margin-bottom: 18px;
+    box-shadow: 0 8px 24px -16px rgba(34,54,74,0.25);
+  }
+  .settings-panel.open { display: block; }
+  .settings-panel h2 { font-family: var(--font-display); font-size: 15px; font-weight: 700; margin: 0 0 4px; }
+  .settings-panel .hint { font-size: 12.5px; color: var(--ink-soft); margin: 0 0 12px; line-height: 1.45; }
+  .size-row { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; padding-bottom: 14px; border-bottom: 1px solid var(--hairline); }
+  .size-btn { width: 44px; height: 40px; padding: 0; border-radius: 10px; font-size: 17px; line-height: 1; display: flex; align-items: center; justify-content: center; }
+  .size-btn:disabled { opacity: 0.35; cursor: default; }
+  .size-label { flex: 1; text-align: center; font-size: 14px; font-weight: 600; color: var(--ink); }
+  .lang-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 14px; }
+  .lang-option { display: flex; align-items: center; gap: 9px; font-size: 14px; padding: 7px 2px; cursor: pointer; color: var(--ink); }
+  .lang-option input { width: 18px; height: 18px; margin: 0; flex-shrink: 0; accent-color: var(--app-blue); cursor: pointer; }
+  .settings-foot { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--hairline); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .foot-links { display: flex; gap: 14px; flex-wrap: wrap; }
+  .settings-panel .need-one { margin: 10px 0 0; color: var(--ink-soft); }
+  .app-version { margin: 10px 0 0; font-size: 12px; color: var(--ink-soft); text-align: center; }
+  .install-banner { display: flex; align-items: center; gap: 10px; background: var(--paper-raised); border: 1px solid var(--hairline-strong); border-radius: 14px; padding: 9px 10px 9px 12px; margin: 0 0 14px; }
+  .install-banner[hidden], .is-app .install-banner { display: none; }
+  .install-icon { border-radius: 8px; flex: none; }
+  .install-text { flex: 1; font-size: 14px; color: var(--ink); line-height: 1.3; }
+  .install-btn { background: var(--app-blue); color: var(--paper); border: none; border-radius: 10px; padding: 8px 16px; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .install-btn:hover { background: var(--app-blue); border: none; color: var(--paper); filter: brightness(1.06); }
+  .install-close { background: none; border: none; color: var(--ink-soft); font-size: 16px; padding: 6px 8px; cursor: pointer; line-height: 1; }
+  .install-close:hover { background: none; border: none; color: var(--ink); }
+  .done-btn { background: var(--app-blue); color: var(--paper); border: none; border-radius: 10px; padding: 9px 24px; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .done-btn:hover { background: var(--app-blue); border: none; color: var(--paper); filter: brightness(1.06); }
+  .done-btn:disabled { opacity: 0.4; cursor: default; filter: none; }
+  .link-btn { background: none; border: none; padding: 6px 2px; font-size: 13px; font-weight: 600; color: var(--app-blue); cursor: pointer; }
+  .link-btn:hover { background: none; border: none; color: var(--app-blue); text-decoration: underline; }
+
+  /* ---------- Dark theme fixes for hardcoded light colors ---------- */
+  :root[data-theme="dark"] .lang-block.nkjv, :root[data-theme="dark"] .lang-block.esv { --lang-tint-bg: rgba(201,165,126,0.16); }
+  :root[data-theme="dark"] .lang-block.ta { --lang-tint-bg: rgba(212,165,107,0.16); }
+  :root[data-theme="dark"] .lang-block.ml { --lang-tint-bg: rgba(95,184,156,0.16); }
+  :root[data-theme="dark"] .lang-block.hi { --lang-tint-bg: rgba(184,160,217,0.16); }
+  :root[data-theme="dark"] .lang-block.te { --lang-tint-bg: rgba(224,144,112,0.16); }
+  :root[data-theme="dark"] .lang-block.kn { --lang-tint-bg: rgba(127,184,204,0.16); }
+  :root[data-theme="dark"] .lang-block.or { --lang-tint-bg: rgba(212,191,94,0.16); }
+  :root[data-theme="dark"] .lang-practice-btn:hover { background: rgba(95,184,156,0.14); }
+  :root[data-theme="dark"] .lang-practice-btn.active { background: rgba(95,184,156,0.18); border-color: rgba(95,184,156,0.45); }
+  :root[data-theme="dark"] .lang-voice-btn:hover { background: rgba(201,165,126,0.14); }
+  :root[data-theme="dark"] .lang-voice-btn.active { background: rgba(201,165,126,0.18); border-color: rgba(201,165,126,0.45); }
+  :root[data-theme="dark"] .lang-share-btn:hover { background: rgba(201,165,126,0.14); }
+  :root[data-theme="dark"] .card-head .version-tag { background: rgba(201,165,126,0.14); }
+  :root[data-theme="dark"] .top-btn:hover { background: rgba(143,180,217,0.14); }
+  :root[data-theme="dark"] .top-btn[aria-expanded="true"] { background: rgba(143,180,217,0.18); border-color: rgba(143,180,217,0.4); }
+  :root[data-theme="dark"] body {
+    background-image: radial-gradient(circle at 15% 0%, rgba(143,180,217,0.05), transparent 45%);
+  }
+
+  /* ---------- My verses (installed app only) ---------- */
+  .mv-hidden { display: none !important; }
+  .mode-switch { display: flex; justify-content: center; gap: 6px; margin: 0 0 20px; }
+  .mode-btn {
+    font-family: var(--font-body); font-weight: 600; font-size: 13.5px;
+    border: 1px solid var(--hairline-strong); background: var(--paper-raised); color: var(--ink-soft);
+    padding: 9px 20px; border-radius: 20px; cursor: pointer; transition: all 0.15s;
+  }
+  .mode-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .mode-btn.active { background: var(--ink); color: var(--paper-raised); border-color: var(--ink); }
+  .mv-sub { color: var(--ink-soft); font-size: 14px; line-height: 1.5; max-width: 420px; margin: 10px auto 0; }
+  .mv-form { margin-bottom: 18px; }
+  .mv-label { display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 6px; }
+  .mv-input, .mv-textarea {
+    display: block; width: 100%; font-family: system-ui, -apple-system, sans-serif; font-size: 16px; line-height: 1.5;
+    color: var(--ink); background: var(--paper); border: 1px solid var(--hairline-strong); border-radius: 10px; padding: 10px 12px;
+  }
+  .mv-textarea { min-height: 130px; resize: vertical; }
+  .mv-input:focus, .mv-textarea:focus { outline: none; border-color: var(--accent); }
+  .mv-preview { margin: 14px 0 6px; }
+  .mv-detect { margin: 0 0 6px; font-size: 12.5px; font-weight: 600; color: var(--verdigris); }
+  .mv-msg { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--ink-soft); }
+  .mv-msg.mv-warn { color: var(--tint-te); font-weight: 600; }
+  .mv-pv { max-height: 280px; overflow: auto; padding: 12px 14px; border: 1px dashed var(--hairline-strong); border-radius: 10px; }
+  .mv-form .lang-option { padding: 8px 2px 4px; }
+  .mv-form .mv-label + .mv-input { margin-bottom: 4px; }
+  .mv-field { margin-top: 14px; }
+  .mv-note { margin: 12px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--ink-soft); }
+  .mv-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  .mv-save:disabled { cursor: default; opacity: 0.4; }
+  .mv-add { display: block; width: 100%; margin: 0 0 18px; padding: 13px 18px; font-size: 14.5px; }
+  .mv-section { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); font-weight: 600; margin: 4px 0 10px 4px; }
+  .mv-list { display: flex; flex-direction: column; gap: 10px; }
+  .mv-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; text-align: left;
+    background: var(--paper-raised); border: 1px solid var(--hairline); border-radius: 10px; padding: 14px 18px; color: var(--ink); font-weight: 400;
+  }
+  .mv-row:hover { border-color: var(--accent); color: var(--ink); }
+  .mv-row-main { display: block; min-width: 0; }
+  .mv-row-ref { display: block; font-family: var(--font-display); font-weight: 600; font-size: 16px; overflow-wrap: anywhere; }
+  .mv-row-sub { display: block; font-size: 13px; color: var(--ink-soft); margin-top: 2px; }
+  .mv-row-chev { color: var(--ink-soft); font-size: 14px; flex: none; }
+  .mv-back { margin: 0 0 14px; padding-left: 0; }
+  .mv-del { color: var(--ink-soft); }
+  .mv-del.armed { color: #B3412F; border-color: #B3412F; }
+  :root[data-theme="dark"] .mv-del.armed { color: #E58A78; border-color: #E58A78; }
+
+  /* Hebrew and Greek for My verses */
+  :root { --tint-he: #A24F7A; --tint-el: #5A5FA6; --font-he: 'Noto Serif Hebrew', 'SBL Hebrew', 'Times New Roman', serif; --font-el: 'Noto Serif', 'Source Serif 4', Georgia, serif; }
+  :root[data-theme="dark"] { --tint-he: #D98FB8; --tint-el: #A9AEE6; }
+  .lang-block.he { --lang-tint: var(--tint-he); --lang-tint-bg: #F3E6EE; }
+  .lang-block.el { --lang-tint: var(--tint-el); --lang-tint-bg: #E6E7F3; }
+  :root[data-theme="dark"] .lang-block.he { --lang-tint-bg: rgba(217,143,184,0.16); }
+  :root[data-theme="dark"] .lang-block.el { --lang-tint-bg: rgba(169,174,230,0.16); }
+  .verse-text.he { font-family: var(--font-he); font-size: calc(21px * var(--vscale, 1)); line-height: 2; direction: rtl; text-align: right; }
+  .verse-text.el { font-family: var(--font-el); font-size: calc(19px * var(--vscale, 1)); line-height: 1.8; }
+
+  /* ---------- My verses (installed app only) ---------- */
+  .mv-hidden { display: none !important; }
+  .mode-switch { display: flex; justify-content: center; gap: 6px; margin: 0 0 20px; }
+  .mode-btn {
+    font-family: var(--font-body); font-weight: 600; font-size: 13.5px;
+    border: 1px solid var(--hairline-strong); background: var(--paper-raised); color: var(--ink-soft);
+    padding: 9px 20px; border-radius: 20px; cursor: pointer; transition: all 0.15s;
+  }
+  .mode-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .mode-btn.active { background: var(--ink); color: var(--paper-raised); border-color: var(--ink); }
+  .mv-sub { color: var(--ink-soft); font-size: 14px; line-height: 1.5; max-width: 420px; margin: 10px auto 0; }
+  .mv-form { margin-bottom: 18px; }
+  .mv-label { display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 6px; }
+  .mv-input, .mv-textarea {
+    display: block; width: 100%; font-family: system-ui, -apple-system, sans-serif; font-size: 16px; line-height: 1.5;
+    color: var(--ink); background: var(--paper); border: 1px solid var(--hairline-strong); border-radius: 10px; padding: 10px 12px;
+  }
+  .mv-textarea { min-height: 130px; resize: vertical; }
+  .mv-input:focus, .mv-textarea:focus { outline: none; border-color: var(--accent); }
+  .mv-msg { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--ink-soft); }
+  .mv-msg.mv-warn { color: var(--tint-te); font-weight: 600; }
+  .mv-note { margin: 12px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--ink-soft); }
+  .mv-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  .mv-save:disabled { cursor: default; opacity: 0.4; }
+  .mv-list { display: flex; flex-direction: column; gap: 10px; }
+  .mv-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; text-align: left;
+    background: var(--paper-raised); border: 1px solid var(--hairline); border-radius: 10px; padding: 14px 18px; color: var(--ink); font-weight: 400;
+  }
+  .mv-row:hover { border-color: var(--accent); color: var(--ink); }
+  .mv-row-main { display: block; min-width: 0; }
+  .mv-row-ref { display: block; font-family: var(--font-display); font-weight: 600; font-size: 16px; overflow-wrap: anywhere; }
+  .mv-row-chev { color: var(--ink-soft); font-size: 14px; flex: none; }
+  .mv-back { margin: 0 0 14px; padding-left: 0; }
+  .mv-del { color: var(--ink-soft); }
+  .mv-del.armed { color: #B3412F; border-color: #B3412F; }
+  :root[data-theme="dark"] .mv-del.armed { color: #E58A78; border-color: #E58A78; }
+
+  /* Hebrew and Greek for My verses */
+  :root { --tint-he: #A24F7A; --tint-el: #5A5FA6; --font-he: 'Noto Serif Hebrew', 'SBL Hebrew', 'Times New Roman', serif; --font-el: 'Noto Serif', 'Source Serif 4', Georgia, serif; }
+  :root[data-theme="dark"] { --tint-he: #D98FB8; --tint-el: #A9AEE6; }
+  .lang-block.he { --lang-tint: var(--tint-he); --lang-tint-bg: #F3E6EE; }
+  .lang-block.el { --lang-tint: var(--tint-el); --lang-tint-bg: #E6E7F3; }
+  :root[data-theme="dark"] .lang-block.he { --lang-tint-bg: rgba(217,143,184,0.16); }
+  :root[data-theme="dark"] .lang-block.el { --lang-tint-bg: rgba(169,174,230,0.16); }
+  .verse-text.he { font-family: var(--font-he); font-size: calc(21px * var(--vscale, 1)); line-height: 2; direction: rtl; text-align: right; }
+  .verse-text.el { font-family: var(--font-el); font-size: calc(19px * var(--vscale, 1)); line-height: 1.8; }
+
+  /* ---- 1.4.0 additions ---- */
+  .mv-form-title { font-family: var(--font-display); font-size: 18px; font-weight: 700; margin: 0 0 14px; }
+  .mv-gap { margin-top: 14px; }
+  .mv-chosen { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .mv-chosen:empty { display: none; }
+  .mv-chip { display: inline-flex; align-items: center; font-size: 12.5px; font-weight: 700; color: var(--accent); background: rgba(47,100,152,0.08); padding: 2px 3px 2px 11px; border-radius: 20px; max-width: 100%; }
+  .mv-chip > span { overflow-wrap: anywhere; }
+  button.mv-chip-x, button.mv-chip-x:hover { border: none; background: transparent; color: inherit; font-size: 17px; line-height: 1; padding: 3px 8px; min-width: 0; cursor: pointer; border-radius: 50%; }
+  :root[data-theme="dark"] .mv-chip { background: rgba(201,165,126,0.14); }
+  .mv-tagrow { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .mv-tag { font-size: 12px; font-weight: 700; letter-spacing: 0.02em; color: var(--accent); background: rgba(47,100,152,0.08); padding: 5px 11px; border-radius: 20px; overflow-wrap: anywhere; }
+  :root[data-theme="dark"] .mv-tag { background: rgba(201,165,126,0.14); }
+  .mv-block .lang-tag { display: none; }
+  .mv-block .lang-header .lang-ref { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+  .mv-filter { margin: 12px auto 0; max-width: 320px; }
+  .mv-select {
+    display: block; width: 100%; font-family: var(--font-body); font-size: 15px; font-weight: 600;
+    color: var(--ink); background: var(--paper-raised); border: 1px solid var(--hairline-strong);
+    border-radius: 20px; padding: 9px 40px 9px 16px;
+    -webkit-appearance: none; appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%238a9bab' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 18px center;
+  }
+  .mv-select:focus { outline: none; border-color: var(--accent); }
+  .mv-picks { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .mv-picks:empty { display: none; }
+  button.mv-pick {
+    font-family: var(--font-body); font-size: 12.5px; font-weight: 600; padding: 5px 11px; border-radius: 20px;
+    border: 1px solid var(--hairline-strong); background: var(--paper-raised); color: var(--ink-soft); cursor: pointer;
+  }
+  button.mv-pick.on { background: var(--ink); color: var(--paper-raised); border-color: var(--ink); }
+  .mv-form .lang-option { padding: 10px 2px 2px; }
+  .mv-list { padding-bottom: 96px; }
+  .mv-fab {
+    position: fixed; z-index: 20; width: 56px; height: 56px; padding: 0; border-radius: 50%;
+    right: max(18px, calc((100vw - 640px) / 2 + 18px)); bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+    display: flex; align-items: center; justify-content: center;
+    background: var(--app-blue); color: var(--paper); border: none; box-shadow: 0 6px 18px -4px rgba(34,54,74,0.45);
+  }
+  .mv-fab:hover { background: var(--app-blue); color: var(--paper); border: none; filter: brightness(1.08); }
+  .mv-fab svg { width: 26px; height: 26px; }
+  .settings-extra { margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--hairline); }
+  .prev-link { display: inline-block; margin: 0 0 10px; font-size: 14px; font-weight: 700; color: var(--app-blue); text-decoration: none; }
+  .prev-link:hover { text-decoration: underline; }
+  .backup-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 8px; }
+  /* Languages beyond the weekly ones: neutral tint and the phone's own fonts */
+  :root { --tint-x: #5E6B7A; }
+  :root[data-theme="dark"] { --tint-x: #A9B4C2; }
+  .lang-block.mv-x { --lang-tint: var(--tint-x); --lang-tint-bg: #E8ECF0; }
+  :root[data-theme="dark"] .lang-block.mv-x { --lang-tint-bg: rgba(169,180,194,0.16); }
+  .verse-text.mv-x { font-family: system-ui, -apple-system, 'Noto Sans', sans-serif; line-height: 1.9; }
+
+  /* reorder handle */
+  .mv-item {
+    display: flex; gap: 0; align-items: stretch; -webkit-user-select: none; user-select: none;
+    background: var(--paper-raised); border: 1px solid var(--hairline); border-radius: 10px;
+  }
+  .mv-item:hover { border-color: var(--accent); }
+  .mv-item .mv-row, .mv-item .mv-row:hover { flex: 1; width: auto; min-width: 0; background: transparent; border: none; border-radius: 10px 0 0 10px; }
+  .mv-grip {
+    flex: none; width: 46px; padding: 0; display: flex; align-items: center; justify-content: center;
+    background: transparent; border: none; border-left: 1px solid var(--hairline); border-radius: 0 10px 10px 0; color: var(--ink-soft);
+    touch-action: none; cursor: grab; -webkit-touch-callout: none;
+  }
+  .mv-grip:hover { background: transparent; border-left-color: var(--hairline); color: var(--accent); }
+  .mv-grip svg { width: 20px; height: 20px; }
+  .mv-item.shifting { transition: transform 0.15s ease; }
+  .mv-item.dragging { position: relative; z-index: 10; transition: none; box-shadow: 0 12px 26px -10px rgba(34,54,74,0.5); border-radius: 10px; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="install-banner" id="installBanner" hidden>
+    <img class="install-icon" src="../icons/icon-192.png" alt="" width="34" height="34">
+    <span class="install-text">Install as app on your device</span>
+    <button class="install-btn" id="installBtn" type="button">Install</button>
+    <button class="install-close" id="installClose" type="button" aria-label="Dismiss">✕</button>
+  </div>
+  <div class="topbar">
+    <a href="../index.html" class="backlink">← All weeks</a>
+    <div class="top-actions">
+      <button class="top-btn" id="refreshBtn" title="Check for new passage" aria-label="Check for new passage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.13-9.36L23 10"></path></svg></button>
+      <button class="top-btn" id="themeBtn" title="Switch theme" aria-label="Switch between light and dark theme"></button>
+      <button class="top-btn" id="settingsBtn" title="Choose translations" aria-label="Choose which translations to show" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button>
+    </div>
+  </div>
+
+  <div class="settings-panel" id="settingsPanel">
+    <div class="app-tools" id="appTools">
+      <button type="button" id="themeBtn2">Switch theme</button>
+      <button type="button" id="refreshBtn2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.13-9.36L23 10"></path></svg><span>Check for new passage</span></button>
+    </div>
+    <h2>Text size</h2>
+    <p class="hint">Changes the verse text right away.</p>
+    <div class="size-row">
+      <button class="size-btn" id="sizeDown" type="button" aria-label="Smaller text">A&minus;</button>
+      <span class="size-label" id="sizeLabel" aria-live="polite">Medium</span>
+      <button class="size-btn" id="sizeUp" type="button" aria-label="Larger text">A+</button>
+    </div>
+    <div id="weekSettings">
+    <h2>Translations to show</h2>
+    <p class="hint">Tap Save to keep your choice on this device. Sharing includes only the translations you have selected.</p>
+    <div class="lang-options" id="langOptions"></div>
+    <p class="hint need-one" id="needOne" hidden>Select at least one translation.</p>
+    <div class="settings-foot">
+      <div class="foot-links">
+        <button class="link-btn" id="selectAllBtn" type="button">Select all</button>
+        <button class="link-btn" id="deselectAllBtn" type="button">Deselect all</button>
+      </div>
+      <button class="done-btn" id="doneBtn" type="button">Save</button>
+    </div>
+    </div>
+    <div id="mineSettings" class="settings-extra mv-hidden">
+      <h2>Back up My Verses</h2>
+      <p class="hint">Your verses live only on this device. Save a backup file in case the app's data is ever cleared.</p>
+      <div class="backup-row">
+        <button type="button" id="backupBtn">Back up</button>
+        <button type="button" id="restoreBtn">Restore</button>
+      </div>
+      <input type="file" id="restoreFile" class="mv-hidden" accept=".json,application/json,text/plain">
+    </div>
+    <p class="app-version" id="appVersion"></p>
+  </div>
+
+  <div class="mode-switch mv-hidden" id="modeSwitch" role="group" aria-label="Choose view">
+    <button class="mode-btn active" type="button" data-mode="week" aria-pressed="true">This week</button>
+    <button class="mode-btn" type="button" data-mode="mine" aria-pressed="false">My verses</button>
+  </div>
+
+  <div id="weekView">
+  <header>
+    <div class="eyebrow">Scripture Memory</div>
+    <div class="dates" id="datesLabel">Jun 21–27</div>
+    <h1 id="refLabel">Romans 10:13–15</h1>
+  </header>
+
+  <div class="tabs" id="tabs"></div>
+
+  <div id="panels"></div>
+
+  <div class="actions">
+    <button class="primary" id="shareBtn">📋 Share</button>
+  </div>
+  </div>
+
+  <div id="mineView" class="mv-hidden"></div>
+
+  <footer class="page-footer">Emmanuel Believers' Fellowship · Tenkasi, Tamil Nadu</footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   WEEKLY DATA — edit this block each week, nothing else.
+   ========================================================= */
+const WEEK = {
+  dates: "Dec 06–12",
+  ref: "Philippians 4:11-13",
+  versions: [
+    {
+      key: "full",
+      label: "Full Version",
+      ref: "Philippians 4:11-13",
+      verses: {
+        nkjv: {
+          ref: "Philippians 4:11-13",
+          lines: [
+            `Not that I speak in regard to need, for I have learned in whatever state I am, to be content:`,
+            `I know how to be abased, and I know how to abound. Everywhere and in all things I have learned both to be full and to be hungry, both to abound and to suffer need.`,
+            `I can do all things through Christ who strengthens me.`
+          ]
+        },
+        esv: {
+          ref: "Philippians 4:11-13",
+          lines: [
+            `Not that I am speaking of being in need, for I have learned in whatever situation I am to be content.`,
+            `I know how to be brought low, and I know how to abound. In any and every circumstance, I have learned the secret of facing plenty and hunger, abundance and need.`,
+            `I can do all things through Him who strengthens me.`
+          ]
+        },
+        ta: {
+          ref: "பிலிப்பியர் 4:11-13",
+          lines: [
+            `என் குறைச்சலினால் நான் இப்படிச் சொல்லுகிறதில்லை; ஏனெனில் நான் எந்த நிலைமையிலிருந்தாலும் மனரம்மியமாயிருக்கக் கற்றுக்கொண்டேன்.`,
+            `தாழ்ந்திருக்கவும் எனக்குத் தெரியும், வாழ்ந்திருக்கவும் எனக்குத் தெரியும்; எவ்விடத்திலும் எல்லாவற்றிலும் திருப்தியாயிருக்கவும் பட்டினியாயிருக்கவும், பரிபூரணமடையவும் குறைவுபடவும் போதிக்கப்பட்டேன்.`,
+            `என்னைப் பெலப்படுத்துகிற கிறிஸ்துவினாலே எல்லாவற்றையுஞ்செய்ய எனக்குப் பெலனுண்டு.`
+          ]
+        },
+        ml: {
+          ref: "ഫിലിപ്പിയർ 4:11-13",
+          lines: [
+            `ബുദ്ധിമുട്ടു നിമിത്തമല്ല ഞാൻ പറയുന്നത്; ഉള്ള അവസ്ഥയിൽ അലംഭാവത്തോടിരിപ്പാൻ ഞാൻ പഠിച്ചിട്ടുണ്ട്.`,
+            `താഴ്ചയിൽ ഇരിപ്പാനും സമൃദ്ധിയിൽ ഇരിപ്പാനും എനിക്ക് അറിയാം; തൃപ്തനായിരിപ്പാനും വിശന്നിരിപ്പാനും സമൃദ്ധിയിൽ ഇരിപ്പാനും ബുദ്ധിമുട്ട് അനുഭവിപ്പാനും എല്ലാം ഞാൻ ശീലിച്ചിരിക്കുന്നു.`,
+            `എന്നെ ശക്തനാക്കുന്നവൻ മുഖാന്തരം ഞാൻ സകലത്തിനും മതിയാകുന്നു.`
+          ]
+        },
+        hi: {
+          ref: "फिलिप्पियों 4:11-13",
+          lines: [
+            `यह नहीं कि मैं अपनी घटी के कारण यह कहता हूँ; क्योंकि मैं ने यह सीखा है कि जिस दशा में हूँ; उसी में सन्तोष करूँ।`,
+            `मैं दीन होना भी जानता हूँ और बढ़ना भी जानता हूँ; हर एक बात और सब दशाओं में मैं ने तृप्‍त होना, भूखा रहना, और बढ़ना–घटना सीखा है।`,
+            `जो मुझे सामर्थ्य देता है उसमें मैं सब कुछ कर सकता हूँ।`
+          ]
+        },
+        te: {
+          ref: "ఫిలిప్పీయులకు 4:11-13",
+          lines: [
+            `నాకు కొదువ కలిగినందున నేనీలాగు చెప్పుటలేదు; నేనేస్థితిలో ఉన్నను ఆ స్థితిలో సంతృప్తి కలిగియుండ నేర్చుకొని యున్నాను.`,
+            `దీనస్థితిలో ఉండ నెరుగుదును, సంపన్న స్థితిలో ఉండ నెరుగుదును; ప్రతివిషయములోను అన్ని కార్యములలోను కడుపు నిండియుండుటకును ఆకలిగొనియుండుటకును, సమృద్ధికలిగియుండుటకును లేమిలో ఉండుటకును నేర్చుకొనియున్నాను.`,
+            `నన్ను బలపరచువానియందే నేను సమస్తమును చేయగలను.`
+          ]
+        },
+        kn: {
+          ref: "ಫಿಲಿಪ್ಪಿಯವರಿಗೆ 4:11-13",
+          lines: [
+            `ಕೊರತೆಯಲ್ಲಿದ್ದೇನೆಂದು ಸೂಚಿಸುವದಕ್ಕೆ ನಾನು ಇದನ್ನು ಹೇಳುವದಿಲ್ಲ; ನಾನಂತೂ ಇದ್ದ ಸ್ಥಿತಿಯಲ್ಲಿಯೇ ಸಂತುಷ್ಟನಾಗಿರುವದನ್ನು ಕಲಿತುಕೊಂಡಿದ್ದೇನೆ.`,
+            `ಬಡವನಾಗಿರಲೂ ಬಲ್ಲೆನು, ಸಮೃದ್ಧಿಯುಳ್ಳವನಾಗಿರಲೂ ಬಲ್ಲೆನು. ನಾನು ತೃಪ್ತನಾಗಿದ್ದರೂ ಹಸಿದವನಾಗಿದ್ದರೂ, ಸಮೃದ್ಧಿಯುಳ್ಳವನಾದರೂ ಕೊರತೆಯುಳ್ಳವನಾದರೂ, ಯಾವ ತರದ ಸ್ಥಿತಿಯಲ್ಲಿರುವವನಾದರೂ ಅದರ ಗುಟ್ಟು ನನಗೆ ತಿಳಿದದೆ.`,
+            `ನನ್ನನ್ನು ಬಲಪಡಿಸುವಾತನಲ್ಲಿದ್ದು ಕೊಂಡು ಎಲ್ಲಕ್ಕೂ ಶಕ್ತನಾಗಿದ್ದೇನೆ.`
+          ]
+        },
+        or: {
+          ref: "ଫିଲିପ୍‍ପୀୟ 4:11-13",
+          lines: [
+            `ଅଭାବ ହେତୁ ମୁଁ ଯେ ଏହା କହୁଅଛି, ତାହା ନୁହେଁ, କାରଣ ମୁଁ ଯେକୌଣସି ଅବସ୍ଥାରେ ଥାଏ, ସେଥିରେ ସନ୍ତୁଷ୍ଟ ରହିବାକୁ ଶିକ୍ଷା କରିଅଛି।`,
+            `ଦୀନତା ଭୋଗ କରି ଜାଣେ ଓ ପ୍ରଚୁରତା ମଧ୍ୟ ଭୋଗ କରି ଜାଣେ; ସର୍ବବିଧ ଅବସ୍ଥାରେ ଓ ସର୍ବ-ବିଷୟରେ, ପରିତୃପ୍ତ ହେବାରେ ବା କ୍ଷୁଧିତ ରହିବାରେ, ପ୍ରଚୁରତା ଭୋଗ କରିବାରେ କିଅବା ଅଭାବଗ୍ରସ୍ତ ହେବାରେ ମୁଁ ସୁଶିକ୍ଷିତ ହୋଇଛି।`,
+            `ମୋହର ଶକ୍ତିଦାତାଙ୍କ ସାହାଯ୍ୟରେ ମୁଁ ସମସ୍ତ କରି ପାରେ।`
+          ]
+        }
+      }
+    },
+    {
+      key: "easy",
+      label: "Easy Version",
+      ref: "Philippians 4:13",
+      verses: {
+        nkjv: {
+          ref: "Philippians 4:13",
+          lines: [
+            `I can do all things through Christ who strengthens me.`
+          ]
+        },
+        esv: {
+          ref: "Philippians 4:13",
+          lines: [
+            `I can do all things through Him who strengthens me.`
+          ]
+        },
+        ta: {
+          ref: "பிலிப்பியர் 4:13",
+          lines: [
+            `என்னைப் பெலப்படுத்துகிற கிறிஸ்துவினாலே எல்லாவற்றையுஞ்செய்ய எனக்குப் பெலனுண்டு.`
+          ]
+        },
+        ml: {
+          ref: "ഫിലിപ്പിയർ 4:13",
+          lines: [
+            `എന്നെ ശക്തനാക്കുന്നവൻ മുഖാന്തരം ഞാൻ സകലത്തിനും മതിയാകുന്നു.`
+          ]
+        },
+        hi: {
+          ref: "फिलिप्पियों 4:13",
+          lines: [
+            `जो मुझे सामर्थ्य देता है उसमें मैं सब कुछ कर सकता हूँ।`
+          ]
+        },
+        te: {
+          ref: "ఫిలిప్పీయులకు 4:13",
+          lines: [
+            `నన్ను బలపరచువానియందే నేను సమస్తమును చేయగలను.`
+          ]
+        },
+        kn: {
+          ref: "ಫಿಲಿಪ್ಪಿಯವರಿಗೆ 4:13",
+          lines: [
+            `ನನ್ನನ್ನು ಬಲಪಡಿಸುವಾತನಲ್ಲಿದ್ದು ಕೊಂಡು ಎಲ್ಲಕ್ಕೂ ಶಕ್ತನಾಗಿದ್ದೇನೆ.`
+          ]
+        },
+        or: {
+          ref: "ଫିଲିପ୍‍ପୀୟ 4:13",
+          lines: [
+            `ମୋହର ଶକ୍ତିଦାତାଙ୍କ ସାହାଯ୍ୟରେ ମୁଁ ସମସ୍ତ କରି ପାରେ।`
+          ]
+        }
+      }
+    }
+  ]
+};
+/* ========================================================= */
+
+const LANG_META = {
+  nkjv: { tag: "NKJV", cls: "nkjv en", bcp47: "en-US" },
+  esv:  { tag: "ESV",  cls: "esv en", bcp47: "en-US" },
+  ta:   { tag: "Tamil", cls: "ta", bcp47: "ta-IN" },
+  ml:   { tag: "Malayalam", cls: "ml", bcp47: "ml-IN" },
+  hi:   { tag: "Hindi", cls: "hi", bcp47: "hi-IN" },
+  te:   { tag: "Telugu", cls: "te", bcp47: "te-IN" },
+  kn:   { tag: "Kannada", cls: "kn", bcp47: "kn-IN" },
+  or:   { tag: "Odia", cls: "or", bcp47: "or-IN" }
+};
+const LANG_ORDER = ["nkjv", "esv", "ta", "ml", "hi", "te", "kn", "or"];
+
+document.getElementById('datesLabel').textContent = WEEK.dates;
+document.getElementById('refLabel').textContent = WEEK.ref;
+
+const tabsEl = document.getElementById('tabs');
+const panelsEl = document.getElementById('panels');
+
+// Coordinates voice playback so starting one language's audio stops any other currently playing.
+const activeVoiceStoppers = [];
+function stopAllVoicesExcept(exceptBtn) {
+  activeVoiceStoppers.forEach(stopFn => stopFn());
+}
+
+function buildLangBlock(langKey, lines, langRef, opts) {
+  const meta = (opts && opts.tag) ? Object.assign({}, LANG_META[langKey], { tag: opts.tag }) : LANG_META[langKey];
+  // Only "My Verses" passes opts. With no opts everything below behaves exactly as before.
+  const segFlags = lines.map(l => !!(opts && opts.segment) && needsSegmentation(l));
+  const block = document.createElement('div');
+  block.className = `lang-block ${meta.cls}`;
+  block.dataset.lang = langKey;
+
+  const header = document.createElement('div');
+  header.className = 'lang-header';
+
+  const tag = document.createElement('div');
+  tag.className = 'lang-tag';
+  tag.textContent = meta.tag;
+
+  const refSpan = document.createElement('span');
+  refSpan.className = 'lang-ref';
+  refSpan.textContent = langRef;
+
+  const shareBtn = document.createElement('button');
+  shareBtn.className = 'lang-share-btn';
+  shareBtn.title = `Share ${meta.tag} only`;
+  shareBtn.setAttribute('aria-label', `Share ${meta.tag} only`);
+  shareBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="18" cy="5" r="2.7"></circle>
+    <circle cx="6" cy="12" r="2.7"></circle>
+    <circle cx="18" cy="19" r="2.7"></circle>
+    <line x1="8.4" y1="10.7" x2="15.6" y2="6.3"></line>
+    <line x1="8.4" y1="13.3" x2="15.6" y2="17.7"></line>
+  </svg>`;
+  shareBtn.addEventListener('click', () => shareSingleLanguage(langRef, meta.tag, lines));
+
+  const EYE_OPEN = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+    <circle cx="12" cy="12" r="2.5"></circle>
+  </svg>`;
+  const EYE_CROSSED = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+    <circle cx="12" cy="12" r="2.5"></circle>
+    <line x1="3" y1="3" x2="21" y2="21"></line>
+  </svg>`;
+
+  const practiceBtn = document.createElement('button');
+  practiceBtn.className = 'lang-practice-btn';
+  practiceBtn.title = `Practice ${meta.tag}`;
+  practiceBtn.setAttribute('aria-label', `Practice ${meta.tag} — hide some words to test memorization`);
+  practiceBtn.innerHTML = EYE_OPEN;
+
+  // Cycle: off -> A hidden -> off -> B hidden -> off -> C (all hidden) -> off -> A...
+  let practiceState = 'off'; // 'off' | 'A' | 'B' | 'C'
+  let nextPattern = 'A';
+
+  practiceBtn.addEventListener('click', () => {
+    if (practiceState === 'off') {
+      practiceState = nextPattern;
+      nextPattern = nextPattern === 'A' ? 'B' : (nextPattern === 'B' ? 'C' : 'A');
+    } else {
+      practiceState = 'off';
+    }
+
+    practiceBtn.classList.toggle('active', practiceState !== 'off');
+    practiceBtn.innerHTML = practiceState !== 'off' ? EYE_CROSSED : EYE_OPEN;
+
+    wordCounterRef.count = 0;
+    text.querySelectorAll('.vline').forEach((lineEl, lineIdx) => {
+      renderLine(lineEl, lines[lineIdx], practiceState, wordCounterRef, segFlags[lineIdx]);
+    });
+  });
+
+  const PLAY_ICON = `<svg viewBox="0 0 24 24" fill="currentColor" stroke="none">
+    <path d="M7 5.5v13a1 1 0 0 0 1.5.87l11-6.5a1 1 0 0 0 0-1.74l-11-6.5A1 1 0 0 0 7 5.5z"></path>
+  </svg>`;
+  const STOP_ICON = `<svg viewBox="0 0 24 24" fill="currentColor" stroke="none">
+    <rect x="6" y="6" width="12" height="12" rx="1.5"></rect>
+  </svg>`;
+
+  const voiceBtn = document.createElement('button');
+  voiceBtn.className = 'lang-voice-btn';
+  voiceBtn.innerHTML = PLAY_ICON;
+
+  const voiceSupported = ('speechSynthesis' in window);
+  let voiceForLang = null;
+
+  function findVoice() {
+    if (!voiceSupported || !meta.bcp47) return null;
+    let voices = [];
+    try { voices = window.speechSynthesis.getVoices() || []; } catch (e) { return null; }
+    const exact = voices.filter(v => v.lang === meta.bcp47);
+    if (exact.length) return exact[0];
+    const base = meta.bcp47.split('-')[0];
+    const fallback = voices.filter(v => v.lang && v.lang.startsWith(base));
+    return fallback.length ? fallback[0] : null;
+  }
+
+  function refreshVoiceAvailability() {
+    voiceForLang = findVoice();
+    const available = voiceSupported && !!voiceForLang;
+    voiceBtn.classList.toggle('unavailable', !available);
+    voiceBtn.title = available
+      ? `Listen to ${meta.tag} on loop`
+      : `No voice available for ${meta.tag} on this device`;
+    voiceBtn.setAttribute('aria-label', voiceBtn.title);
+    if (opts && opts.hideVoiceIfNone) voiceBtn.style.display = available ? '' : 'none';
+  }
+  refreshVoiceAvailability();
+  if (voiceSupported) {
+    try {
+      if (typeof window.speechSynthesis.addEventListener === 'function') {
+        window.speechSynthesis.addEventListener('voiceschanged', refreshVoiceAvailability);
+      } else {
+        // Older Safari (iOS 15 and earlier): use the old-style handler, chaining so every language block still hears it
+        const prevHandler = window.speechSynthesis.onvoiceschanged;
+        window.speechSynthesis.onvoiceschanged = function () {
+          if (typeof prevHandler === 'function') prevHandler.apply(this, arguments);
+          refreshVoiceAvailability();
+        };
+      }
+    } catch (e) { /* voice is optional: the verse text still shows */ }
+  }
+
+  let isPlaying = false;
+  function stopVoice() {
+    isPlaying = false;
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+    voiceBtn.classList.remove('active');
+    voiceBtn.innerHTML = PLAY_ICON;
+  }
+
+  function voiceChunks() {
+    const MAX = 1500, out = [];
+    let cur = '';
+    lines.forEach(line => {
+      const words = line.split(' ');
+      words.forEach(w => {
+        while (w.length > MAX) { if (cur) { out.push(cur); cur = ''; } out.push(w.slice(0, MAX)); w = w.slice(MAX); }
+        if (cur && (cur.length + 1 + w.length) > MAX) { out.push(cur); cur = ''; }
+        cur = cur ? cur + ' ' + w : w;
+      });
+      if (cur && cur.length > MAX * 0.6) { out.push(cur); cur = ''; }
+    });
+    if (cur) out.push(cur);
+    return out;
+  }
+  function playVoiceChunks(chunks, idx) {
+    if (!isPlaying) return;
+    if (idx >= chunks.length) { playVoiceLoop(); return; }
+    const u = new SpeechSynthesisUtterance(chunks[idx]);
+    u.voice = voiceForLang;
+    u.lang = meta.bcp47;
+    u.rate = 0.9;
+    u.onend = () => { if (isPlaying) playVoiceChunks(chunks, idx + 1); };
+    try { window.speechSynthesis.speak(u); } catch (e) { stopVoice(); }
+  }
+
+  function playVoiceLoop() {
+    if (!isPlaying) return;
+    const fullText = lines.join(' ');
+    if (fullText.length > 1500) { playVoiceChunks(voiceChunks(), 0); return; }
+    const utterance = new SpeechSynthesisUtterance(fullText);
+    utterance.voice = voiceForLang;
+    utterance.lang = meta.bcp47;
+    utterance.rate = 0.9;
+    utterance.onend = () => {
+      if (isPlaying) playVoiceLoop();
+    };
+    try { window.speechSynthesis.speak(utterance); } catch (e) { stopVoice(); }
+  }
+
+  voiceBtn.addEventListener('click', () => {
+    if (voiceBtn.classList.contains('unavailable')) return;
+
+    const wasPlaying = isPlaying;
+    stopAllVoicesExcept(voiceBtn);
+
+    if (wasPlaying) {
+      // it was already playing — the stop-all above already stopped it, so we're done
+      return;
+    }
+
+    isPlaying = true;
+    voiceBtn.classList.add('active');
+    voiceBtn.innerHTML = STOP_ICON;
+    playVoiceLoop();
+  });
+
+  // Register this block's stop function so other voice buttons can silence it when they start playing
+  activeVoiceStoppers.push(() => { if (isPlaying) stopVoice(); });
+
+  const iconsWrap = document.createElement('div');
+  iconsWrap.className = 'lang-icons';
+  iconsWrap.appendChild(shareBtn);
+  iconsWrap.appendChild(practiceBtn);
+  iconsWrap.appendChild(voiceBtn);
+
+  header.appendChild(tag);
+  header.appendChild(iconsWrap);
+
+  const text = document.createElement('p');
+  text.className = `verse-text ${meta.cls.split(' ')[1] || meta.cls.split(' ')[0]}`;
+
+  const wordCounterRef = { count: 0 };
+  lines.forEach(line => {
+    const span = document.createElement('span');
+    span.className = 'vline';
+    if (opts && opts.autoDir) span.setAttribute('dir', 'auto');
+    text.appendChild(span);
+    renderLine(span, line, 'off', wordCounterRef);
+  });
+
+  block.appendChild(header);
+  block.appendChild(refSpan);
+  block.appendChild(text);
+  return block;
+}
+
+// Renders a line as plain text (practiceState === 'off'), or with words blanked out per pattern.
+// Pattern A hides odd-position words, Pattern B hides even-position words, Pattern C hides all words.
+// wordCounterRef.count runs continuous across the whole verse (not reset per line), so the
+// alternation stays consistent from line to line.
+function renderLine(lineEl, lineText, practiceState, wordCounterRef, seg) {
+  lineEl.innerHTML = '';
+  if (practiceState === 'off') {
+    lineEl.textContent = lineText;
+    return;
+  }
+  if (seg) { renderSegmented(lineEl, lineText, practiceState, wordCounterRef); return; }
+  const chunks = lineText.split(' ');
+  chunks.forEach((chunk, i) => {
+    if (chunk.length === 0) return;
+    const isOddPosition = wordCounterRef.count % 2 === 1;
+    let isHidden;
+    if (practiceState === 'C') {
+      isHidden = true;
+    } else {
+      isHidden = practiceState === 'A' ? isOddPosition : !isOddPosition;
+    }
+    wordCounterRef.count++;
+
+    if (isHidden) {
+      const blank = document.createElement('span');
+      blank.className = 'word-blank';
+      blank.textContent = chunk;
+      blank.addEventListener('click', () => {
+        blank.classList.add('revealed');
+      });
+      lineEl.appendChild(blank);
+    } else {
+      lineEl.appendChild(document.createTextNode(chunk));
+    }
+
+    if (i < chunks.length - 1) {
+      lineEl.appendChild(document.createTextNode(' '));
+    }
+  });
+}
+
+// Text without spaces between words (Chinese, Japanese, Thai, Tibetan...) is cut into words by the phone's own
+// word splitter when it has one, otherwise into short runs of characters, so the practice game still works.
+function needsSegmentation(line) {
+  if (!line || line.length < 25) return false;
+  let spaces = 0;
+  for (let i = 0; i < line.length; i++) { if (line.charCodeAt(i) === 32) spaces++; }
+  return (line.length / (spaces + 1)) > 14;
+}
+function segmentTokens(line) {
+  const out = [];
+  try {
+    if (typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function') {
+      const it = new Intl.Segmenter(undefined, { granularity: 'word' }).segment(line);
+      let words = 0;
+      for (const s of it) { out.push({ t: s.segment, w: !!s.isWordLike }); if (s.isWordLike) words++; }
+      if (words >= line.length / 10) return out;
+    }
+  } catch (e) { /* fall through to the simple method */ }
+  const res = [];
+  line.split(/(\s+)/).forEach(p => {
+    if (!p) return;
+    if (/^\s+$/.test(p)) { res.push({ t: p, w: false }); return; }
+    const m = p.match(/[^\u0F0B\u0F0D]+[\u0F0B\u0F0D]*|[\u0F0B\u0F0D]+/g) || [p]; // Tibetan syllables end with a tsheg
+    m.forEach(piece => {
+      const cps = Array.from(piece);
+      if (cps.length <= 4) res.push({ t: piece, w: true });
+      else for (let i = 0; i < cps.length; i += 3) res.push({ t: cps.slice(i, i + 3).join(''), w: true });
+    });
+  });
+  return res;
+}
+function renderSegmented(lineEl, lineText, practiceState, wordCounterRef) {
+  segmentTokens(lineText).forEach(tok => {
+    if (!tok.w) { lineEl.appendChild(document.createTextNode(tok.t)); return; }
+    const isOddPosition = wordCounterRef.count % 2 === 1;
+    let isHidden;
+    if (practiceState === 'C') {
+      isHidden = true;
+    } else {
+      isHidden = practiceState === 'A' ? isOddPosition : !isOddPosition;
+    }
+    wordCounterRef.count++;
+    if (isHidden) {
+      const blank = document.createElement('span');
+      blank.className = 'word-blank';
+      blank.textContent = tok.t;
+      blank.addEventListener('click', () => { blank.classList.add('revealed'); });
+      lineEl.appendChild(blank);
+    } else {
+      lineEl.appendChild(document.createTextNode(tok.t));
+    }
+  });
+}
+
+function buildPanel(version, displayLabel) {
+  const panel = document.createElement('div');
+  panel.className = 'version-panel';
+  panel.dataset.key = version.key;
+
+  const card = document.createElement('div');
+  card.className = 'card';
+
+  const head = document.createElement('div');
+  head.className = 'card-head';
+  head.innerHTML = `<span class="ref">${version.ref}</span><span class="version-tag">${displayLabel}</span>`;
+  card.appendChild(head);
+
+  LANG_ORDER.forEach(langKey => {
+    if (version.verses[langKey]) {
+      const entry = version.verses[langKey];
+      const langRef = (entry && entry.ref) ? entry.ref : version.ref;
+      const langLines = (entry && entry.lines) ? entry.lines : entry;
+      try {
+        card.appendChild(buildLangBlock(langKey, langLines, langRef));
+      } catch (err) {
+        console.warn('Could not build ' + langKey + ':', err);
+        const note = document.createElement('div');
+        note.className = 'lang-block';
+        note.style.padding = '12px 0';
+        note.textContent = (LANG_META[langKey] ? LANG_META[langKey].tag : langKey) + ' is not supported on this device.';
+        card.appendChild(note);
+      }
+    }
+  });
+
+  const foot = document.createElement('div');
+  foot.className = 'card-foot';
+  foot.textContent = 'Scripture Memory — Emmanuel Believers\' Fellowship';
+  card.appendChild(foot);
+
+  panel.appendChild(card);
+  return panel;
+}
+
+// Build tabs + panels
+WEEK.versions.forEach((version, i) => {
+  const displayLabel = WEEK.versions.length === 1 ? 'Full Version' : version.label;
+
+  const tab = document.createElement('button');
+  tab.className = 'tab' + (i === 0 ? ' active' : '') + (WEEK.versions.length === 1 ? ' only' : '');
+  tab.textContent = displayLabel;
+  tab.dataset.key = version.key;
+  if (WEEK.versions.length > 1) {
+    tab.addEventListener('click', () => setActive(version.key));
+  }
+  tabsEl.appendChild(tab);
+
+  const panel = buildPanel(version, displayLabel);
+  if (i === 0) panel.classList.add('active');
+  panelsEl.appendChild(panel);
+});
+
+function setActive(key) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.key === key));
+  document.querySelectorAll('.version-panel').forEach(p => p.classList.toggle('active', p.dataset.key === key));
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function getShareText() {
+  const activePanel = document.querySelector('.version-panel.active');
+  const activeVersion = WEEK.versions.find(v => v.key === activePanel.dataset.key);
+  const langBlocks = activePanel.querySelectorAll('.lang-block');
+  let text = activeVersion.ref + '\n\n';
+  
+  langBlocks.forEach(block => {
+    if (block.dataset.lang && !isLangVisible(block.dataset.lang)) return;
+    const langTag = block.querySelector('.lang-tag').textContent;
+    const langRefEl = block.querySelector('.lang-ref');
+    const langRef = langRefEl ? langRefEl.textContent : '';
+    const verseLines = block.querySelectorAll('.vline');
+    text += langTag + '\n';
+    if (langRef) {
+      text += langRef + '\n';
+    }
+    verseLines.forEach(line => {
+      text += line.textContent + '\n';
+    });
+    text += '\n';
+  });
+  
+  return text.trim();
+}
+
+async function shareSingleLanguage(versionRef, langTag, lines) {
+  const text = `${versionRef}\n\n${lines.join('\n')}`;
+
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: versionRef, text: text });
+      showToast('Shared!');
+      return;
+    } catch (err) {
+      if (err.name !== 'AbortError') console.error('Share failed:', err);
+      return;
+    }
+  }
+
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast(`${langTag} copied to clipboard`);
+  } catch (err) {
+    showToast('Could not share — try copying manually');
+  }
+}
+
+document.getElementById('shareBtn').addEventListener('click', async () => {
+  const shareText = getShareText();
+  const btn = document.getElementById('shareBtn');
+  const activePanel = document.querySelector('.version-panel.active');
+  const activeVersion = WEEK.versions.find(v => v.key === activePanel.dataset.key);
+  
+  // Try native share first
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: activeVersion.ref,
+        text: shareText
+      });
+      showToast('Shared!');
+      return;
+    } catch (err) {
+      if (err.name !== 'AbortError') {
+        console.error('Share failed:', err);
+      }
+      // Fall through to clipboard
+    }
+  }
+  
+  // Fallback: copy to clipboard
+  try {
+    await navigator.clipboard.writeText(shareText);
+    showToast('Copied to clipboard');
+  } catch (err) {
+    showToast('Could not share — try copying manually');
+  }
+});
+
+/* =========================================================
+   APP FEATURES: theme, translation picker, refresh, offline
+   ========================================================= */
+const LS = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+};
+
+// ----- Theme (light / dark) -----
+const themeBtn = document.getElementById('themeBtn');
+const SUN_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>`;
+const MOON_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
+
+function currentTheme() {
+  return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+}
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  themeBtn.innerHTML = theme === 'dark' ? SUN_ICON : MOON_ICON;
+  themeBtn.title = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', theme === 'dark' ? '#1E2328' : '#EAF3FB');
+  syncThemeBtn2(theme);
+}
+// Settings copy of the theme button (installed app). A failure here never affects the page.
+function syncThemeBtn2(theme) {
+  try {
+    var b = document.getElementById('themeBtn2');
+    if (!b) return;
+    b.innerHTML = (theme === 'dark' ? SUN_ICON : MOON_ICON) + '<span>' + (theme === 'dark' ? 'Light theme' : 'Dark theme') + '</span>';
+  } catch (e) {}
+}
+applyTheme(currentTheme());
+themeBtn.addEventListener('click', () => {
+  const next = currentTheme() === 'dark' ? 'light' : 'dark';
+  applyTheme(next);
+  LS.set('mv-theme', next);
+});
+try { document.getElementById('themeBtn2').addEventListener('click', function () { themeBtn.click(); }); } catch (e) {}
+
+// ----- Verse text size (saved per device; 1 = Medium is the default) -----
+try {
+  const SIZE_NAMES = ['Small', 'Medium', 'Large', 'Extra large'];
+  const sizeDown = document.getElementById('sizeDown');
+  const sizeUp = document.getElementById('sizeUp');
+  const sizeLabel = document.getElementById('sizeLabel');
+  let sizeIdx = 1;
+  const savedSize = LS.get('mv-size');
+  if (savedSize === '0' || savedSize === '1' || savedSize === '2' || savedSize === '3') sizeIdx = parseInt(savedSize, 10);
+  function showSize() {
+    document.documentElement.setAttribute('data-vsize', String(sizeIdx));
+    sizeLabel.textContent = SIZE_NAMES[sizeIdx];
+    sizeDown.disabled = sizeIdx === 0;
+    sizeUp.disabled = sizeIdx === SIZE_NAMES.length - 1;
+  }
+  function changeSize(step) {
+    const next = sizeIdx + step;
+    if (next < 0 || next > SIZE_NAMES.length - 1) return;
+    sizeIdx = next;
+    LS.set('mv-size', String(sizeIdx));
+    showSize();
+  }
+  sizeDown.addEventListener('click', () => changeSize(-1));
+  sizeUp.addEventListener('click', () => changeSize(1));
+  showSize();
+} catch (e) {}
+
+// ----- Translation picker (saved per device) -----
+const ALL_LANGS = LANG_ORDER.slice();
+function loadVisibleLangs() {
+  try {
+    const raw = LS.get('mv-langs');
+    if (raw) {
+      const valid = JSON.parse(raw).filter(k => ALL_LANGS.indexOf(k) !== -1);
+      if (valid.length) return valid;
+    }
+  } catch (e) {}
+  return ALL_LANGS.slice(); // first launch: show all
+}
+let visibleLangs = loadVisibleLangs();
+function isLangVisible(key) { return visibleLangs.indexOf(key) !== -1; }
+function applyLangVisibility() {
+  document.querySelectorAll('#panels .lang-block').forEach(block => {
+    block.style.display = isLangVisible(block.dataset.lang) ? '' : 'none';
+  });
+}
+function saveVisibleLangs() {
+  LS.set('mv-langs', JSON.stringify(visibleLangs));
+  stopAllVoicesExcept(null); // don't keep reading a translation that was just hidden
+  applyLangVisibility();
+}
+
+const langOptionsEl = document.getElementById('langOptions');
+const settingsBtn = document.getElementById('settingsBtn');
+const settingsPanel = document.getElementById('settingsPanel');
+const doneBtn = document.getElementById('doneBtn');
+const needOneEl = document.getElementById('needOne');
+ALL_LANGS.forEach(key => {
+  const label = document.createElement('label');
+  label.className = 'lang-option';
+  const cb = document.createElement('input');
+  cb.type = 'checkbox';
+  cb.value = key;
+  cb.checked = isLangVisible(key);
+  const name = document.createElement('span');
+  name.textContent = LANG_META[key].tag;
+  label.appendChild(cb);
+  label.appendChild(name);
+  langOptionsEl.appendChild(label);
+  cb.addEventListener('change', syncPanelState);
+});
+// Ticking boxes only changes the panel. The page and the saved choice change when Save is tapped.
+function panelChecked() {
+  return Array.from(langOptionsEl.querySelectorAll('input')).filter(i => i.checked).map(i => i.value);
+}
+function syncPanelState() {
+  const none = panelChecked().length === 0;
+  doneBtn.disabled = none;   // at least one translation must stay visible
+  needOneEl.hidden = !none;
+}
+function resetPanelToSaved() {
+  langOptionsEl.querySelectorAll('input').forEach(i => { i.checked = isLangVisible(i.value); });
+  syncPanelState();
+}
+function setPanelOpen(open) {
+  if (open) resetPanelToSaved();
+  settingsPanel.classList.toggle('open', open);
+  settingsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+function setAllPanelBoxes(on) {
+  langOptionsEl.querySelectorAll('input').forEach(i => { i.checked = on; });
+  syncPanelState();
+}
+document.getElementById('selectAllBtn').addEventListener('click', () => setAllPanelBoxes(true));
+document.getElementById('deselectAllBtn').addEventListener('click', () => setAllPanelBoxes(false));
+doneBtn.addEventListener('click', () => {
+  const checked = panelChecked();
+  if (checked.length === 0) return;
+  visibleLangs = ALL_LANGS.filter(k => checked.indexOf(k) !== -1);
+  saveVisibleLangs();
+  setPanelOpen(false);
+  showToast('Saved');
+});
+// The gear (or Escape) closes the panel without saving.
+settingsBtn.addEventListener('click', () => setPanelOpen(!settingsPanel.classList.contains('open')));
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && settingsPanel.classList.contains('open')) setPanelOpen(false);
+});
+syncPanelState();
+applyLangVisibility();
+
+// ----- "Check for new passage" -----
+const refreshBtn = document.getElementById('refreshBtn');
+// Archived weeks are copies of this file. Only the real weeks/current.html may refresh itself or be saved offline.
+const IS_CURRENT_PAGE = /\/weeks\/current\.html$/.test(location.pathname);
+// App version shown in Settings. Keep it the same as APP_VERSION in sw.js (a test checks this).
+const APP_VERSION = '1.7.0';
+document.getElementById('appVersion').textContent = 'MemoryVerse · Version ' + APP_VERSION;
+if (!IS_CURRENT_PAGE) refreshBtn.style.display = 'none';
+try { if (!IS_CURRENT_PAGE) document.getElementById('refreshBtn2').style.display = 'none'; } catch (e) {}
+function setRefreshBusy(on) {
+  try { document.getElementById('refreshBtn2').classList.toggle('spinning', on); } catch (e) {}
+}
+async function checkForNewPassage() {
+  if (!IS_CURRENT_PAGE) return;
+  if (refreshBtn.classList.contains('spinning')) return;
+  if (navigator.onLine === false) {
+    showToast("You're offline \u2014 showing the last saved passage");
+    return;
+  }
+  refreshBtn.classList.add('spinning');
+  setRefreshBusy(true);
+  try {
+    const pageUrl = location.href.split('#')[0].split('?')[0];
+    // the mv-refresh parameter tells the service worker to skip its cache and go to the network
+    const res = await fetch(pageUrl + '?mv-refresh=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) throw new Error('Unexpected response: ' + res.status);
+    const text = await res.text();
+    const m = text.match(/const WEEK = \{\s*dates:\s*"([^"]*)",\s*ref:\s*"([^"]*)"/);
+    if (!m) throw new Error('Unrecognized page');
+
+    if ('caches' in window) {
+      const cache = await caches.open('memoryverse-v1');
+      await cache.put(pageUrl, new Response(text, { headers: { 'Content-Type': 'text/html; charset=utf-8' } }));
+    }
+    if (m[1] !== WEEK.dates || m[2] !== WEEK.ref) {
+      showToast('New passage found: ' + m[2]);
+      setTimeout(() => location.reload(), 900);
+    } else {
+      showToast("You're up to date");
+    }
+  } catch (err) {
+    showToast("Couldn't check right now \u2014 showing the last saved passage");
+  } finally {
+    refreshBtn.classList.remove('spinning');
+    setRefreshBusy(false);
+  }
+}
+refreshBtn.addEventListener('click', checkForNewPassage);
+try { document.getElementById('refreshBtn2').addEventListener('click', checkForNewPassage); } catch (e) {}
+
+// ----- "Install as app" banner -----
+// Chrome only offers installing when the app is installable and not already installed, so the banner
+// appears only in those cases. Closing it hides it for 14 days. Archived copies never show it.
+const installBanner = document.getElementById('installBanner');
+const INSTALL_SNOOZE_KEY = 'mv-install-dismissed';
+const INSTALL_SNOOZE_MS = 14 * 24 * 60 * 60 * 1000;
+let installEvt = null;
+function installSnoozed() {
+  const t = Number(LS.get(INSTALL_SNOOZE_KEY));
+  return !!t && Date.now() - t < INSTALL_SNOOZE_MS;
+}
+function snoozeInstall() { LS.set(INSTALL_SNOOZE_KEY, String(Date.now())); }
+if (IS_CURRENT_PAGE) {
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    installEvt = e;
+    if (!installSnoozed()) installBanner.hidden = false;
+  });
+  document.getElementById('installBtn').addEventListener('click', async () => {
+    if (!installEvt) return;
+    const evt = installEvt;
+    installEvt = null; // Chrome allows one prompt per event
+    installBanner.hidden = true;
+    try {
+      await evt.prompt();
+      const choice = await evt.userChoice;
+      if (choice && choice.outcome === 'dismissed') snoozeInstall();
+    } catch (err) {}
+  });
+  document.getElementById('installClose').addEventListener('click', () => {
+    installBanner.hidden = true;
+    snoozeInstall();
+  });
+  window.addEventListener('appinstalled', () => {
+    installEvt = null;
+    installBanner.hidden = true;
+    showToast('MemoryVerse installed');
+  });
+}
+
+// ----- Offline support -----
+if (IS_CURRENT_PAGE && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('../sw.js').catch(err => console.warn('Service worker registration failed:', err));
+  });
+}
+
+/* =========================================================
+   ALL WEEKS link, top left (installed app only).
+   The all-weeks page and archive pages are never saved offline: they load from the internet.
+   ========================================================= */
+try {
+(function () {
+  var link = document.querySelector('.topbar .backlink');
+  if (!link) return;
+  if (!document.documentElement.classList.contains('is-app')) return;
+  link.addEventListener('click', function (e) {
+    if (navigator.onLine === false) {
+      e.preventDefault();
+      showToast("You're offline. All weeks needs internet.");
+    }
+  });
+})();
+} catch (err) { console.warn('All weeks link is unavailable:', err); }
+
+/* =========================================================
+   MY VERSES (installed app only): paste your own verse, saved on this device.
+   Built inside a safety net: if anything here fails, the weekly passage still works
+   and the "My verses" switch simply stays hidden.
+   ========================================================= */
+try {
+(function () {
+  var modeSwitch = document.getElementById('modeSwitch');
+  var weekView = document.getElementById('weekView');
+  var mineView = document.getElementById('mineView');
+  var weekSettings = document.getElementById('weekSettings');
+  var allWeeks = document.querySelector('.topbar .backlink');
+  var mineSettings = document.getElementById('mineSettings');
+  var backupBtn = document.getElementById('backupBtn');
+  var restoreBtn = document.getElementById('restoreBtn');
+  var restoreFile = document.getElementById('restoreFile');
+  if (!modeSwitch || !weekView || !mineView || !weekSettings || !mineSettings || !backupBtn || !restoreBtn || !restoreFile) return;
+  if (!IS_CURRENT_PAGE || !document.documentElement.classList.contains('is-app')) return;
+
+  var STORE_KEY = 'mv-custom';
+  var MAX_VERSES = 20;
+  var MAX_CHARS = 40000; // room for a whole long psalm in any language
+  var MAX_REF = 60;
+  var MAX_TAG_LEN = 24;
+
+  // Scripts we recognise, only to pick a font style and a voice. Any text can be saved.
+  var SCRIPTS = [
+    { key: 'en', cls: 'esv en', voice: 'en-US', r: [[0x41, 0x5A], [0x61, 0x7A], [0xC0, 0xD6], [0xD8, 0xF6], [0xF8, 0x24F]] },
+    { key: 'he', cls: 'he', voice: 'he-IL', r: [[0x0590, 0x05FF], [0xFB1D, 0xFB4F]] },
+    { key: 'el', cls: 'el', voice: 'el-GR', r: [[0x0370, 0x03FF], [0x1F00, 0x1FFF]] },
+    { key: 'ta', cls: 'ta', voice: 'ta-IN', r: [[0x0B80, 0x0BFF]] },
+    { key: 'ml', cls: 'ml', voice: 'ml-IN', r: [[0x0D00, 0x0D7F]] },
+    { key: 'hi', cls: 'hi', voice: 'hi-IN', r: [[0x0900, 0x097F]] },
+    { key: 'te', cls: 'te', voice: 'te-IN', r: [[0x0C00, 0x0C7F]] },
+    { key: 'kn', cls: 'kn', voice: 'kn-IN', r: [[0x0C80, 0x0CFF]] },
+    { key: 'or', cls: 'or', voice: 'or-IN', r: [[0x0B00, 0x0B7F]] },
+    { key: 'gu', cls: 'gu', voice: 'gu-IN', r: [[0x0A80, 0x0AFF]] },
+    { key: 'bn', cls: 'bn', voice: 'bn-IN', r: [[0x0980, 0x09FF]] },
+    { key: 'pa', cls: 'pa', voice: 'pa-IN', r: [[0x0A00, 0x0A7F]] },
+    { key: 'bo', cls: 'bo', voice: 'bo', r: [[0x0F00, 0x0FFF]] },
+    { key: 'ar', cls: 'ar', voice: 'ar-SA', r: [[0x0600, 0x06FF], [0x0750, 0x077F], [0x08A0, 0x08FF], [0xFB50, 0xFDFF], [0xFE70, 0xFEFF]] },
+    { key: 'ru', cls: 'ru', voice: 'ru-RU', r: [[0x0400, 0x052F]] },
+    { key: 'th', cls: 'th', voice: 'th-TH', r: [[0x0E00, 0x0E7F]] },
+    { key: 'zh', cls: 'zh', voice: 'zh-CN', r: [[0x3400, 0x4DBF], [0x4E00, 0x9FFF]] },
+    { key: 'ja', cls: 'ja', voice: 'ja-JP', r: [[0x3040, 0x30FF]] },
+    { key: 'ko', cls: 'ko', voice: 'ko-KR', r: [[0x1100, 0x11FF], [0xAC00, 0xD7AF]] },
+    { key: 'si', cls: 'si', voice: 'si-LK', r: [[0x0D80, 0x0DFF]] }
+  ];
+  var VALID = { other: true };
+  SCRIPTS.forEach(function (s) {
+    VALID[s.key] = true;
+    if (!LANG_META[s.key]) LANG_META[s.key] = { tag: 'My verse', cls: s.cls, bcp47: s.voice };
+  });
+  LANG_META.other = { tag: 'My verse', cls: 'other', bcp47: '' };
+  var OWN_STYLE = { en: 1, he: 1, el: 1, ta: 1, ml: 1, hi: 1, te: 1, kn: 1, or: 1 };
+
+  // Digits: ASCII, superscripts, and the digit sets of the Indic scripts (for verse numbers at the start of a line)
+  var DIGITS = '0-9\\u00B2\\u00B3\\u00B9\\u2070-\\u2079\\u0966-\\u096F\\u0B66-\\u0B6F\\u0BE6-\\u0BEF\\u0C66-\\u0C6F\\u0CE6-\\u0CEF\\u0D66-\\u0D6F';
+  var NUM_LEAD = new RegExp('^[\\[(]?[' + DIGITS + ']{1,3}[\\])]?[.:)]?\\s+');
+  var SUP_LEAD = /^[\u00B2\u00B3\u00B9\u2070-\u2079]{1,3}\s*/;
+  var NUM_ONLY = new RegExp('^[\\[(]?[' + DIGITS + ']{1,3}[\\])]?[.:)]?$');
+
+  // Tidy one line: odd spaces become normal spaces, invisible marks go, runs of spaces shrink, ends are trimmed.
+  // U+200C and U+200D are kept on purpose: Indic scripts need them to join letters correctly.
+  function cleanLine(s) {
+    s = String(s)
+      .replace(/[\u00A0\u2000-\u200A\u202F\u205F\u3000\t]/g, ' ')
+      .replace(/[\u00AD\u200B\u200E\u200F\u202A-\u202E\u2060\uFEFF]/g, '')
+      .replace(/ {2,}/g, ' ');
+    return s.replace(/^ +| +$/g, '');
+  }
+
+  function parseVerse(raw, strip) {
+    var parts = String(raw || '').split(/\r\n|\r|\n|\u2028|\u2029/);
+    var lines = [], hasNums = false, chars = 0, i, s;
+    for (i = 0; i < parts.length; i++) {
+      s = cleanLine(parts[i]);
+      if (!s) continue;
+      if (NUM_ONLY.test(s)) {
+        hasNums = true;
+        if (strip) continue;
+      } else if (NUM_LEAD.test(s)) {
+        hasNums = true;
+        if (strip) s = cleanLine(s.replace(NUM_LEAD, ''));
+      } else if (SUP_LEAD.test(s)) {
+        hasNums = true;
+        if (strip) s = cleanLine(s.replace(SUP_LEAD, ''));
+      }
+      if (s) { lines.push(s); chars += s.length; }
+    }
+    return { lines: lines, hasNums: hasNums, chars: chars };
+  }
+
+  // Picks the script used most, to choose a font style and a voice. Never rejects anything.
+  function detectLang(lines) {
+    var text = lines.join(' '), counts = {}, i, j, r, c, hit, best = null, bestN = 0;
+    for (j = 0; j < SCRIPTS.length; j++) counts[SCRIPTS[j].key] = 0;
+    for (i = 0; i < text.length; i++) {
+      c = text.charCodeAt(i);
+      if (c === 0x0964 || c === 0x0965) continue;   // danda marks are shared between scripts
+      if (c >= 0x0300 && c <= 0x036F) continue;      // combining accents
+      hit = false;
+      for (j = 0; j < SCRIPTS.length && !hit; j++) {
+        for (r = 0; r < SCRIPTS[j].r.length; r++) {
+          if (c >= SCRIPTS[j].r[r][0] && c <= SCRIPTS[j].r[r][1]) { counts[SCRIPTS[j].key]++; hit = true; break; }
+        }
+      }
+    }
+    for (j = 0; j < SCRIPTS.length; j++) { if (counts[SCRIPTS[j].key] > bestN) { best = SCRIPTS[j].key; bestN = counts[SCRIPTS[j].key]; } }
+    if (best === 'zh' && counts.ja > 0) best = 'ja'; // Japanese uses Chinese characters plus kana
+    return best || 'other';
+  }
+
+  // Tags: typed with commas, up to 5 per verse. Repeats (any capitals) are dropped.
+  function parseTags(v) {
+    var parts = Array.isArray(v) ? v : String(v || '').split(/[,\u060C\u3001;\n]/);
+    var out = [], seen = {}, i, t;
+    for (i = 0; i < parts.length; i++) {
+      if (typeof parts[i] !== 'string') continue;
+      t = cleanLine(parts[i]).slice(0, MAX_TAG_LEN);
+      t = cleanLine(t);
+      if (!t || seen[t.toLowerCase()]) continue;
+      seen[t.toLowerCase()] = 1;
+      out.push(t);
+    }
+    return out;
+  }
+  function hasTag(it, name) {
+    var k = String(name).toLowerCase(), i;
+    for (i = 0; i < it.tags.length; i++) { if (it.tags[i].toLowerCase() === k) return true; }
+    return false;
+  }
+  function allTags() {
+    var out = [], seen = {};
+    items.forEach(function (it) {
+      it.tags.forEach(function (t) { if (!seen[t.toLowerCase()]) { seen[t.toLowerCase()] = 1; out.push(t); } });
+    });
+    out.sort(function (a, b) { a = a.toLowerCase(); b = b.toLowerCase(); return a < b ? -1 : (a > b ? 1 : 0); });
+    return out;
+  }
+
+  function newId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+  // Checks a list of verses read from storage or from a backup file. Bad entries are dropped.
+  function cleanItems(arr) {
+    var out = [], i, j, it, lines, chars;
+    if (!Array.isArray(arr)) return out;
+    for (i = 0; i < arr.length; i++) {
+      it = arr[i];
+      if (!it || typeof it.ref !== 'string' || !it.ref || !Array.isArray(it.lines)) continue;
+      lines = []; chars = 0;
+      for (j = 0; j < it.lines.length; j++) {
+        if (typeof it.lines[j] === 'string' && it.lines[j]) { lines.push(it.lines[j]); chars += it.lines[j].length; }
+      }
+      if (!lines.length || chars > MAX_CHARS) continue;
+      out.push({
+        id: (typeof it.id === 'string' && it.id) ? it.id : newId(),
+        ref: it.ref.slice(0, 120),
+        lang: (typeof it.lang === 'string' && VALID[it.lang]) ? it.lang : detectLang(lines),
+        lines: lines,
+        tags: parseTags(it.tags),
+        added: Number(it.added) || 0
+      });
+    }
+    return out;
+  }
+
+  // ----- Storage (this device only) -----
+  function loadStore() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return [];
+      var data = JSON.parse(raw);
+      return cleanItems(data && data.items).slice(0, MAX_VERSES);
+    } catch (e) { return []; }
+  }
+  function askForSafeStorage() {
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+  }
+  // Each tag can have its own order of verses. Stored beside the items: { comfort: [id, id, ...] }.
+  // The main list order is never touched by it. Verses missing from a tag's order go to its end.
+  function cleanOrders(obj, valid) {
+    var out = {}, k, arr, i, seen, ids;
+    if (!obj || typeof obj !== 'object') return out;
+    for (k in obj) {
+      if (!Object.prototype.hasOwnProperty.call(obj, k) || !Array.isArray(obj[k])) continue;
+      arr = obj[k]; ids = []; seen = {};
+      for (i = 0; i < arr.length; i++) {
+        if (typeof arr[i] === 'string' && valid[arr[i]] && !seen[arr[i]]) { seen[arr[i]] = 1; ids.push(arr[i]); }
+      }
+      if (ids.length) out[String(k).toLowerCase().slice(0, 60)] = ids;
+    }
+    return out;
+  }
+  function loadOrders(list) {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return {};
+      var valid = {};
+      list.forEach(function (x) { valid[x.id] = 1; });
+      return cleanOrders((JSON.parse(raw) || {}).orders, valid);
+    } catch (e) { return {}; }
+  }
+  function saveStore(list) {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify({ v: 1, items: list, orders: orders }));
+      askForSafeStorage();
+      return true;
+    } catch (e) { return false; }
+  }
+
+  var items = loadStore();
+  var orders = loadOrders(items);
+  var draft = { text: '', ref: '', strip: true, tags: '' };
+  var tagFilter = '';
+  var cur = { mv: 'week', d: 0 };   // where we are: week | list | detail | form, and how many history steps deep
+  var histOK = true;
+  var busy = false;
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function findItem(id) {
+    for (var i = 0; i < items.length; i++) { if (items[i].id === id) return items[i]; }
+    return null;
+  }
+
+  // ----- Navigation: the phone's Back button steps verse -> My Verses -> This week -----
+  try { history.replaceState({ mv: 'week', d: 0 }, ''); } catch (e) { histOK = false; }
+  function pushOrApply(st) {
+    if (histOK) { try { history.pushState(st, ''); } catch (e) { histOK = false; } }
+    applyState(st);
+  }
+  function goBack(fallback) {
+    if (busy) return;
+    busy = true;
+    setTimeout(function () { busy = false; }, 500);
+    if (histOK && cur.d > 0) { try { history.back(); return; } catch (e) {} }
+    applyState(fallback);
+  }
+  window.addEventListener('popstate', function (e) {
+    busy = false;
+    var st = e.state;
+    if (!st || !st.mv) st = { mv: 'week', d: 0 };
+    applyState(st);
+  });
+
+  var modeBtns = modeSwitch.querySelectorAll('.mode-btn');
+  function applyState(st) {
+    cur = st;
+    var mine = st.mv !== 'week';
+    weekView.classList.toggle('mv-hidden', mine);
+    mineView.classList.toggle('mv-hidden', !mine);
+    weekSettings.classList.toggle('mv-hidden', mine);
+    mineSettings.classList.toggle('mv-hidden', !mine);
+    if (allWeeks) allWeeks.classList.toggle('mv-hidden', mine);
+    Array.prototype.forEach.call(modeBtns, function (b) {
+      var on = b.getAttribute('data-mode') === (mine ? 'mine' : 'week');
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    try { stopAllVoicesExcept(null); } catch (e) {}
+    if (mine) {
+      try { render(); } catch (err) {
+        console.warn('My verses failed:', err);
+        mineView.textContent = 'My Verses could not open on this device.';
+      }
+    }
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  // ----- Add / edit form -----
+  function buildForm(editItem) {
+    var card = el('div', 'card mv-form');
+    card.appendChild(el('h2', 'mv-form-title', editItem ? 'Edit verse' : 'Add a verse'));
+
+    var l1 = el('label', 'mv-label', 'Reference');
+    l1.setAttribute('for', 'mvRef');
+    var ref = el('input', 'mv-input');
+    ref.id = 'mvRef';
+    ref.type = 'text';
+    ref.maxLength = MAX_REF;
+    ref.placeholder = 'e.g. John 3:16';
+    ref.value = editItem ? editItem.ref : draft.ref;
+    ref.setAttribute('autocomplete', 'off');
+    ref.setAttribute('dir', 'auto');
+
+    var l2 = el('label', 'mv-label mv-gap', 'Verse');
+    l2.setAttribute('for', 'mvText');
+    var ta = el('textarea', 'mv-textarea');
+    ta.id = 'mvText';
+    ta.rows = 6;
+    ta.value = editItem ? editItem.lines.join('\n') : draft.text;
+    ta.placeholder = 'Paste any verse, then practice it with the same tools as the weekly verse.';
+    ta.setAttribute('autocomplete', 'off');
+    ta.setAttribute('autocorrect', 'off');
+    ta.setAttribute('autocapitalize', 'off');
+    ta.setAttribute('spellcheck', 'false');
+    ta.setAttribute('dir', 'auto');
+
+    var l3 = el('label', 'mv-label mv-gap', 'Tags (optional; use commas to separate tags)');
+    l3.setAttribute('for', 'mvTags');
+    var tagList = parseTags(editItem ? editItem.tags : draft.tags);
+    var chosen = el('div', 'mv-chosen');
+    var tg = el('input', 'mv-input');
+    tg.id = 'mvTags';
+    tg.type = 'text';
+    tg.maxLength = 60;
+    tg.placeholder = 'e.g. Comfort, Psalms, Small Group';
+    tg.setAttribute('autocomplete', 'off');
+    tg.setAttribute('dir', 'auto');
+    var picks = el('div', 'mv-picks');
+    function indexOfTag(t) {
+      var k = t.toLowerCase(), i;
+      for (i = 0; i < tagList.length; i++) { if (tagList[i].toLowerCase() === k) return i; }
+      return -1;
+    }
+    function addTags(arr) {
+      arr.forEach(function (t) { if (indexOfTag(t) < 0) tagList.push(t); });
+    }
+    function commitTyped() {
+      var more = parseTags(tg.value);
+      tg.value = '';
+      if (more.length) addTags(more);
+    }
+    function drawTags() {
+      chosen.innerHTML = '';
+      tagList.forEach(function (t) {
+        var chip = el('span', 'mv-chip');
+        chip.appendChild(el('span', '', t));
+        var x = el('button', 'mv-chip-x', '\u00D7');
+        x.type = 'button';
+        x.setAttribute('aria-label', 'Remove tag ' + t);
+        x.addEventListener('click', function () {
+          var at = indexOfTag(t);
+          if (at >= 0) tagList.splice(at, 1);
+          drawTags();
+          update();
+        });
+        chip.appendChild(x);
+        chosen.appendChild(chip);
+      });
+      picks.innerHTML = '';
+      allTags().forEach(function (t) {
+        var b = el('button', 'mv-pick' + (indexOfTag(t) >= 0 ? ' on' : ''), t);
+        b.type = 'button';
+        b.addEventListener('click', function () {
+          var at = indexOfTag(t);
+          if (at >= 0) tagList.splice(at, 1); else tagList.push(t);
+          drawTags();
+          update();
+        });
+        picks.appendChild(b);
+      });
+    }
+
+    var numRow = el('label', 'lang-option mv-hidden');
+    var cb = el('input');
+    cb.type = 'checkbox';
+    cb.checked = draft.strip;
+    numRow.appendChild(cb);
+    numRow.appendChild(el('span', '', 'Remove verse numbers at the start of lines'));
+
+    var msg = el('p', 'mv-msg mv-warn mv-hidden');
+    var note = el('p', 'mv-note', 'Saved only on this device. Please check the wording against your Bible; this verse is not checked by the fellowship.');
+
+    var actions = el('div', 'mv-actions');
+    var save = el('button', 'primary mv-save', 'Save');
+    save.type = 'button';
+    save.disabled = true;
+    var cancel = el('button', '', 'Cancel');
+    cancel.type = 'button';
+    actions.appendChild(save);
+    if (editItem || items.length > 0) actions.appendChild(cancel);
+    cancel.addEventListener('click', function () {
+      goBack(editItem ? { mv: 'detail', id: editItem.id, d: 2 } : { mv: 'list', d: 1 });
+    });
+
+    var current = null, timer = null;
+    function update() {
+      if (!editItem) { draft.text = ta.value; draft.ref = ref.value; draft.strip = cb.checked; draft.tags = tagList.join(', '); }
+      var res = parseVerse(ta.value, cb.checked);
+      numRow.classList.toggle('mv-hidden', !res.hasNums);
+      var tooLong = res.chars > MAX_CHARS;
+      msg.textContent = tooLong ? 'That passage is too long to save (over ' + MAX_CHARS + ' characters).' : '';
+      msg.classList.toggle('mv-hidden', !tooLong);
+      current = (!tooLong && res.lines.length && cleanLine(ref.value)) ? res : null;
+      save.disabled = !current;
+    }
+    function schedule() {
+      clearTimeout(timer);
+      if (ta.value.length > 4000) timer = setTimeout(update, 250); else update();
+    }
+    ta.addEventListener('input', schedule);
+    ref.addEventListener('input', schedule);
+    tg.addEventListener('input', function () {
+      if (/[,;\u060C\u3001]/.test(tg.value)) {
+        var parts = tg.value.split(/[,;\u060C\u3001]/), last = parts.pop();
+        addTags(parseTags(parts));
+        tg.value = last.replace(/^\s+/, '');
+        drawTags();
+        update();
+      }
+    });
+    tg.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); commitTyped(); drawTags(); update(); }
+    });
+    tg.addEventListener('blur', function () { if (tg.value) { commitTyped(); drawTags(); update(); } });
+    cb.addEventListener('change', update);
+
+    save.addEventListener('click', function () {
+      clearTimeout(timer);
+      update();
+      if (!current) return;
+      var refText = cleanLine(ref.value).slice(0, MAX_REF);
+      var lines = current.lines.slice();
+      var lang = detectLang(lines);
+      commitTyped();
+      var finalTags = tagList.slice();
+      if (editItem) {
+        var edited = { id: editItem.id, ref: refText, lang: lang, lines: lines, tags: finalTags, added: editItem.added };
+        var next = items.map(function (x) { return x.id === editItem.id ? edited : x; });
+        if (!saveStore(next)) { showToast("Couldn't save. Your device storage may be full."); return; }
+        items = next;
+        showToast('Saved');
+        goBack({ mv: 'detail', id: editItem.id, d: 2 });
+        return;
+      }
+      if (items.length >= MAX_VERSES) { showToast('You can keep up to ' + MAX_VERSES + ' verses. Delete one to add another.'); return; }
+      var item = { id: newId(), ref: refText, lang: lang, lines: lines, tags: finalTags, added: Date.now() };
+      var added = items.concat([item]);
+      if (!saveStore(added)) { showToast("Couldn't save. Your device storage may be full."); return; }
+      items = added;
+      draft = { text: '', ref: '', strip: true, tags: '' };
+      var st = { mv: 'detail', id: item.id, d: 2 };
+      if (cur.mv === 'form' && histOK) { try { history.replaceState(st, ''); } catch (e) {} applyState(st); }
+      else pushOrApply(st);
+      showToast('Saved');
+    });
+
+    card.appendChild(l1);
+    card.appendChild(ref);
+    card.appendChild(l2);
+    card.appendChild(ta);
+    card.appendChild(l3);
+    card.appendChild(chosen);
+    card.appendChild(tg);
+    card.appendChild(picks);
+    drawTags();
+    card.appendChild(numRow);
+    card.appendChild(msg);
+    card.appendChild(note);
+    card.appendChild(actions);
+    update();
+    return card;
+  }
+
+  // ----- Reordering: drag the grip, or use the up and down arrow keys on it -----
+  function viewList() {
+    if (!tagFilter) return items;
+    var k = tagFilter.toLowerCase(), pos = {};
+    (orders[k] || []).forEach(function (id, i) { pos[id] = i; });
+    var m = [];
+    items.forEach(function (it, i) { if (hasTag(it, tagFilter)) m.push({ it: it, o: pos[it.id] !== undefined ? pos[it.id] : 1e6 + i }); });
+    m.sort(function (a, b) { return a.o - b.o; });
+    return m.map(function (x) { return x.it; });
+  }
+  function moveItem(from, to, view) {
+    view = view || items;
+    if (from === to || from < 0 || to < 0 || from >= view.length || to >= view.length) return false;
+    if (tagFilter) {
+      var key = tagFilter.toLowerCase(), prev = orders[key];
+      var ids = view.map(function (x) { return x.id; });
+      var mv = ids.splice(from, 1)[0];
+      ids.splice(to, 0, mv);
+      orders[key] = ids;
+      if (!saveStore(items)) {
+        if (prev) orders[key] = prev; else delete orders[key];
+        showToast("Couldn't save the new order.");
+        return false;
+      }
+      return true;
+    }
+    var next = items.slice();
+    var m = next.splice(from, 1)[0];
+    next.splice(to, 0, m);
+    if (!saveStore(next)) { showToast("Couldn't save the new order."); return false; }
+    items = next;
+    return true;
+  }
+  function attachReorder(grip, wrap, idx, list, view) {
+    grip.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    grip.addEventListener('keydown', function (e) {
+      var to = e.key === 'ArrowUp' ? idx - 1 : (e.key === 'ArrowDown' ? idx + 1 : -1);
+      if (to < 0 || to >= view.length) return;
+      e.preventDefault();
+      if (moveItem(idx, to, view)) {
+        render();
+        var grips = mineView.querySelectorAll('.mv-grip');
+        if (grips[to]) grips[to].focus();
+      }
+    });
+    grip.addEventListener('pointerdown', function (e) {
+      if (e.button) return;
+      e.preventDefault();
+      try { grip.setPointerCapture(e.pointerId); } catch (err) {}
+      var els = Array.prototype.slice.call(list.children);
+      var sy0 = window.pageYOffset || 0;
+      var info = els.map(function (n) { var r = n.getBoundingClientRect(); return { top: r.top + sy0, h: r.height }; });
+      var gap = 10;
+      try { gap = parseFloat(getComputedStyle(list).rowGap) || 10; } catch (err) {}
+      var dragH = info[idx].h + gap;
+      var startY = e.clientY, lastY = e.clientY, target = idx, raf = 0, active = true;
+      wrap.classList.add('dragging');
+      els.forEach(function (n, i) { if (i !== idx) n.classList.add('shifting'); });
+
+      function layout() {
+        var dy = (lastY - startY) + ((window.pageYOffset || 0) - sy0);
+        wrap.style.transform = 'translateY(' + dy + 'px)';
+        var center = info[idx].top + info[idx].h / 2 + dy, t = 0, i;
+        for (i = 0; i < els.length; i++) { if (i !== idx && info[i].top + info[i].h / 2 < center) t++; }
+        target = t;
+        els.forEach(function (n, j) {
+          if (j === idx) return;
+          var shift = 0;
+          if (idx < target && j > idx && j <= target) shift = -dragH;
+          else if (idx > target && j < idx && j >= target) shift = dragH;
+          n.style.transform = shift ? 'translateY(' + shift + 'px)' : '';
+        });
+      }
+      function tick() {
+        raf = 0;
+        if (!active) return;
+        var vh = window.innerHeight || 600, step = 0;
+        if (lastY < 70) step = -Math.ceil((70 - lastY) / 6);
+        else if (lastY > vh - 70) step = Math.ceil((lastY - (vh - 70)) / 6);
+        if (step) { try { window.scrollBy(0, step); } catch (err) {} layout(); raf = requestAnimationFrame(tick); }
+      }
+      function onMove(ev) {
+        if (!active) return;
+        lastY = ev.clientY;
+        if (ev.cancelable) ev.preventDefault();
+        layout();
+        if (!raf) raf = requestAnimationFrame(tick);
+      }
+      function finish(cancelled) {
+        if (!active) return;
+        active = false;
+        grip.removeEventListener('pointermove', onMove);
+        grip.removeEventListener('pointerup', onUp);
+        grip.removeEventListener('pointercancel', onCancel);
+        try { grip.releasePointerCapture(e.pointerId); } catch (err) {}
+        if (raf) cancelAnimationFrame(raf);
+        els.forEach(function (n) { n.classList.remove('dragging', 'shifting'); n.style.transform = ''; });
+        var to = cancelled ? idx : target;
+        if (to !== idx && moveItem(idx, to, view)) render();
+      }
+      function onUp() { finish(false); }
+      function onCancel() { finish(true); }
+      grip.addEventListener('pointermove', onMove);
+      grip.addEventListener('pointerup', onUp);
+      grip.addEventListener('pointercancel', onCancel);
+    });
+  }
+
+  // ----- List, form and detail views -----
+  function renderList() {
+    var head = document.createElement('header');
+    head.appendChild(el('div', 'eyebrow', 'Scripture Memory'));
+    head.appendChild(el('h1', '', 'My Verses'));
+    var tagNames = allTags();
+    if (tagFilter && !tagNames.some(function (t) { return t.toLowerCase() === tagFilter.toLowerCase(); })) tagFilter = '';
+    if (tagNames.length) {
+      var fwrap = el('div', 'mv-filter');
+      var sel = el('select', 'mv-select');
+      sel.setAttribute('aria-label', 'Show verses with a tag');
+      var o0 = el('option', '', 'All verses');
+      o0.value = '';
+      sel.appendChild(o0);
+      tagNames.forEach(function (t) { var o = el('option', '', t); o.value = t; sel.appendChild(o); });
+      sel.value = tagFilter;
+      sel.addEventListener('change', function () { tagFilter = sel.value; render(); });
+      fwrap.appendChild(sel);
+      head.appendChild(fwrap);
+    }
+    mineView.appendChild(head);
+
+    var full = items.length >= MAX_VERSES;
+    if (items.length === 0) {
+      mineView.appendChild(buildForm(null));
+      return;
+    }
+    if (full) mineView.appendChild(el('p', 'mv-note', 'You have ' + MAX_VERSES + ' verses, the most this page keeps. Delete one to add another.'));
+
+    var list = el('div', 'mv-list');
+    var view = viewList();
+    view.forEach(function (it, idx) {
+      var wrap = el('div', 'mv-item');
+      var row = el('button', 'mv-row');
+      row.type = 'button';
+      var main = el('span', 'mv-row-main');
+      main.appendChild(el('span', 'mv-row-ref', it.ref));
+      row.appendChild(main);
+      row.addEventListener('click', function () { pushOrApply({ mv: 'detail', id: it.id, d: 2 }); });
+      wrap.appendChild(row);
+      if (view.length > 1) {
+        var grip = el('button', 'mv-grip');
+        grip.type = 'button';
+        grip.title = 'Drag to reorder';
+        grip.setAttribute('aria-label', 'Reorder ' + it.ref + '. Drag, or use the up and down arrow keys.');
+        grip.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.8"></circle><circle cx="15" cy="6" r="1.8"></circle><circle cx="9" cy="12" r="1.8"></circle><circle cx="15" cy="12" r="1.8"></circle><circle cx="9" cy="18" r="1.8"></circle><circle cx="15" cy="18" r="1.8"></circle></svg>';
+        attachReorder(grip, wrap, idx, list, view);
+        wrap.appendChild(grip);
+      }
+      list.appendChild(wrap);
+    });
+    mineView.appendChild(list);
+
+    if (!full) {
+      var fab = el('button', 'mv-fab');
+      fab.type = 'button';
+      fab.title = 'Add a verse';
+      fab.setAttribute('aria-label', 'Add a verse');
+      fab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>';
+      fab.addEventListener('click', function () { pushOrApply({ mv: 'form', id: null, d: cur.d + 1 }); });
+      mineView.appendChild(fab);
+    }
+  }
+
+  function renderDetail(it) {
+    var back = el('button', 'link-btn mv-back', '\u2190 My Verses');
+    back.type = 'button';
+    back.addEventListener('click', function () { goBack({ mv: 'list', d: 1 }); });
+    mineView.appendChild(back);
+
+    var card = el('div', 'card');
+    var head = el('div', 'card-head');
+    head.appendChild(el('span', 'ref', it.ref));
+    head.appendChild(el('span', 'version-tag', 'My verse'));
+    card.appendChild(head);
+    try {
+      var block = buildLangBlock(it.lang, it.lines, it.ref, { tag: 'My verse', segment: true, hideVoiceIfNone: true, autoDir: true });
+      block.classList.add('mv-block');
+      try {
+        var lh = block.querySelector('.lang-header'), lr = block.querySelector('.lang-ref');
+        if (lh && lr) lh.insertBefore(lr, lh.firstChild);   // reference sits level with the icons
+      } catch (e) {}
+      if (!OWN_STYLE[it.lang]) {
+        block.classList.add('mv-x');
+        var vt = block.querySelector('.verse-text');
+        if (vt) vt.classList.add('mv-x');
+      }
+      card.appendChild(block);
+    } catch (err) {
+      console.warn('Could not build my verse:', err);
+      card.appendChild(el('p', 'mv-msg', 'This verse could not be shown on this device.'));
+    }
+    if (it.tags.length) {
+      var tagRow = el('div', 'mv-tagrow');
+      it.tags.forEach(function (t) { tagRow.appendChild(el('span', 'mv-tag', t)); });
+      card.appendChild(tagRow);
+    }
+    card.appendChild(el('div', 'card-foot', 'My verse \u00B7 saved on this device'));
+    mineView.appendChild(card);
+
+    var actions = el('div', 'actions');
+    var share = el('button', 'mv-share', 'Share');
+    share.type = 'button';
+    share.addEventListener('click', function () { shareSingleLanguage(it.ref, 'My verse', it.lines); });
+    var edit = el('button', 'mv-edit', 'Edit');
+    edit.type = 'button';
+    edit.addEventListener('click', function () { pushOrApply({ mv: 'form', id: it.id, d: cur.d + 1 }); });
+    var del = el('button', 'mv-del', 'Delete');
+    del.type = 'button';
+    var armed = false, timer = null;
+    function disarm() { armed = false; del.textContent = 'Delete'; del.classList.remove('armed'); }
+    del.addEventListener('click', function () {
+      if (!armed) {
+        armed = true;
+        del.textContent = 'Tap again to delete';
+        del.classList.add('armed');
+        timer = setTimeout(disarm, 3500);
+        return;
+      }
+      clearTimeout(timer);
+      var next = items.filter(function (x) { return x.id !== it.id; });
+      if (!saveStore(next)) { showToast("Couldn't delete. Please try again."); disarm(); return; }
+      try { stopAllVoicesExcept(null); } catch (e) {}
+      items = next;
+      showToast('Deleted');
+      goBack({ mv: 'list', d: 1 });
+    });
+    actions.appendChild(share);
+    actions.appendChild(edit);
+    actions.appendChild(del);
+    mineView.appendChild(actions);
+  }
+
+  function render() {
+    mineView.innerHTML = '';
+    if (cur.mv === 'form') {
+      var editItem = cur.id ? findItem(cur.id) : null;
+      if (cur.id && !editItem) { cur = { mv: 'list', d: 1 }; }
+      else { mineView.appendChild(buildForm(editItem)); return; }
+    }
+    if (cur.mv === 'detail') {
+      var it = findItem(cur.id);
+      if (it) { renderDetail(it); return; }
+      cur = { mv: 'list', d: 1 };
+    }
+    renderList();
+  }
+
+  // ----- Switch between This week and My Verses -----
+  function showWeek() {
+    if (cur.mv === 'week') return;
+    var n = cur.d;
+    applyState({ mv: 'week', d: 0 });
+    if (histOK && n > 0) { try { history.go(-n); } catch (e) {} }
+  }
+  Array.prototype.forEach.call(modeBtns, function (b) {
+    b.addEventListener('click', function () {
+      if (b.getAttribute('data-mode') === 'mine') { if (cur.mv === 'week') pushOrApply({ mv: 'list', d: 1 }); }
+      else showWeek();
+    });
+  });
+
+  // ----- Backup and restore (settings, My Verses tab) -----
+  backupBtn.addEventListener('click', function () {
+    if (!items.length) { showToast('No verses to back up yet.'); return; }
+    var json = JSON.stringify({ app: 'MemoryVerse', kind: 'my-verses', v: 1, saved: new Date().toISOString(), items: items, orders: orders });
+    var name = 'memoryverse-my-verses-' + new Date().toISOString().slice(0, 10) + '.json';
+    function download() {
+      try {
+        var blob = new Blob([json], { type: 'application/json' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url; a.download = name; a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1500);
+        showToast('Backup file created');
+      } catch (e) { showToast("Couldn't create the backup file."); }
+    }
+    try {
+      var file = new File([json], name, { type: 'application/json' });
+      if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file], title: 'MemoryVerse backup' }).catch(function (err) {
+          if (!err || err.name !== 'AbortError') download();
+        });
+        return;
+      }
+    } catch (e) {}
+    download();
+  });
+  restoreBtn.addEventListener('click', function () { restoreFile.click(); });
+  function doRestore(text) {
+    var data;
+    try { data = JSON.parse(text); } catch (e) { data = null; }
+    var incoming = cleanItems(data && data.items);
+    if (!incoming.length) { showToast("That file is not a MemoryVerse backup."); return; }
+    var have = {}, ids = {}, added = [], dup = 0, over = 0, idMap = {};
+    items.forEach(function (x) { have[x.ref + '\n' + x.lines.join('\n')] = 1; ids[x.id] = 1; });
+    incoming.forEach(function (x) {
+      var sig = x.ref + '\n' + x.lines.join('\n');
+      if (have[sig]) { dup++; return; }
+      if (items.length + added.length >= MAX_VERSES) { over++; return; }
+      var oldId = x.id;
+      if (ids[x.id]) x.id = newId();
+      idMap[oldId] = x.id;
+      ids[x.id] = 1; have[sig] = 1; added.push(x);
+    });
+    if (!added.length) { showToast(dup ? 'Those verses are already here.' : 'No room. Delete a verse first.'); return; }
+    var next = items.concat(added);
+    var oldOrders = orders;
+    try {
+      var addedIds = {}, back = (data && data.orders && typeof data.orders === 'object') ? data.orders : {}, merged = {}, k;
+      added.forEach(function (x) { addedIds[x.id] = 1; });
+      for (k in oldOrders) { if (Object.prototype.hasOwnProperty.call(oldOrders, k)) merged[k] = oldOrders[k].slice(); }
+      for (k in back) {
+        if (!Object.prototype.hasOwnProperty.call(back, k) || !Array.isArray(back[k])) continue;
+        var key = String(k).toLowerCase().slice(0, 60), cur2 = merged[key] || [];
+        back[k].forEach(function (oid) {
+          var nid = idMap[oid];
+          if (typeof oid === 'string' && nid && addedIds[nid] && cur2.indexOf(nid) < 0) cur2.push(nid);
+        });
+        if (cur2.length) merged[key] = cur2;
+      }
+      orders = merged;
+    } catch (e) { orders = oldOrders; }
+    if (!saveStore(next)) { orders = oldOrders; showToast("Couldn't restore. Your device storage may be full."); return; }
+    items = next;
+    showToast('Restored ' + added.length + (added.length === 1 ? ' verse' : ' verses') + (over ? ' (' + over + ' skipped: the limit is ' + MAX_VERSES + ')' : ''));
+    if (cur.mv !== 'week') { try { render(); } catch (e) {} }
+  }
+  restoreFile.addEventListener('change', function () {
+    var f = restoreFile.files && restoreFile.files[0];
+    if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function () { doRestore(String(reader.result || '')); restoreFile.value = ''; };
+    reader.onerror = function () { showToast("Couldn't read that file."); restoreFile.value = ''; };
+    reader.readAsText(f);
+  });
+
+  askForSafeStorage();
+  modeSwitch.classList.remove('mv-hidden'); // shown only once everything above worked
+})();
+} catch (err) { console.warn('My verses is unavailable:', err); }
+</script>
+
+</body>
+</html>
