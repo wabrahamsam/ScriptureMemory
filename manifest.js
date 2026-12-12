@@ -1,10 +1,11 @@
 // This week — update this whenever you publish a new week
 const CURRENT = {
-  ref: "Philippians 4:11-13"
+  ref: "2 Timothy 1:7"
 };
 
 // All past weeks — add to this list each week (newest at top after CURRENT)
 const WEEKS = [
+  { file: "2026-12-06.html", dates: "Dec 06–12", ref: "Philippians 4:11-13" },
   { file: "2026-11-29.html", dates: "Nov 29 – Dec 05", ref: "Proverbs 6:22-23" },
   { file: "2026-11-22.html", dates: "Nov 22–28", ref: "Proverbs 6:20-21" },
   { file: "2026-11-08.html", dates: "Nov 08–14", ref: "Galatians 5:24-25" },
