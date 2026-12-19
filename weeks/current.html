@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Scripture Memory — 2 Timothy 1:7</title>
+<title>Scripture Memory — 1 Peter 5:6-7</title>
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#EAF3FB">
 <script>
@@ -257,22 +257,24 @@
     .card { padding: 18px 14px 16px; }
   }
 
-  /* ---------- Verse text size (Settings > Text size). Medium is the default. ---------- */
-  :root[data-vsize="0"] { --vscale: 0.9; }
-  :root[data-vsize="2"] { --vscale: 1.15; }
-  :root[data-vsize="3"] { --vscale: 1.3; }
+  /* ---------- Verse text size (Settings: A- and A+). Three sizes; Medium is the default. ----------
+     --vscale multiplies the 18px English base: Small 18px, Medium 20px, Large 22px.
+     On tablets (wide AND tall screens, so phones turned sideways are not affected) everything is about 15% larger. */
+  :root { --vscale: 1.1111; }
+  :root[data-vsize="0"] { --vscale: 1; }
+  :root[data-vsize="1"] { --vscale: 1.1111; }
+  :root[data-vsize="2"], :root[data-vsize="3"] { --vscale: 1.2222; } /* "3" = the old Extra large, now Large */
+  @media (min-width: 768px) and (min-height: 600px) {
+    :root { --vscale: 1.2778; }
+    :root[data-vsize="0"] { --vscale: 1.15; }
+    :root[data-vsize="1"] { --vscale: 1.2778; }
+    :root[data-vsize="2"], :root[data-vsize="3"] { --vscale: 1.4056; }
+  }
 
   /* ---------- App controls (top bar + settings) ---------- */
   .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
   .topbar .backlink { margin-bottom: 0; }
   .top-actions { display: flex; align-items: center; gap: 2px; margin-left: auto; }
-  /* Installed app: All weeks stays top-left (needs internet). Refresh and theme move into Settings. */
-  .is-app .topbar #refreshBtn, .is-app .topbar #themeBtn { display: none; }
-  .app-tools { display: none; }
-  .is-app .app-tools { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 16px; padding-bottom: 14px; border-bottom: 1px solid var(--hairline); }
-  .app-tools button { display: flex; align-items: center; gap: 8px; padding: 9px 14px; }
-  .app-tools svg { width: 18px; height: 18px; display: block; }
-  .app-tools button.spinning svg { animation: mv-spin 0.9s linear infinite; }
   /* Installed app: lighter top. No "Scripture Memory" line; passage reference first, dates small beneath. */
   .is-app header { display: flex; flex-direction: column; align-items: center; }
   .is-app header .eyebrow { display: none; }
@@ -297,11 +299,22 @@
   .settings-panel.open { display: block; }
   .settings-panel h2 { font-family: var(--font-display); font-size: 15px; font-weight: 700; margin: 0 0 4px; }
   .settings-panel .hint { font-size: 12.5px; color: var(--ink-soft); margin: 0 0 12px; line-height: 1.45; }
-  .size-row { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; padding-bottom: 14px; border-bottom: 1px solid var(--hairline); }
+  .tools-row { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; padding-bottom: 14px; border-bottom: 1px solid var(--hairline); }
+  .tools-row .gap { flex: 1; }
   .size-btn { width: 44px; height: 40px; padding: 0; border-radius: 10px; font-size: 17px; line-height: 1; display: flex; align-items: center; justify-content: center; }
   .size-btn:disabled { opacity: 0.35; cursor: default; }
-  .size-label { flex: 1; text-align: center; font-size: 14px; font-weight: 600; color: var(--ink); }
-  .lang-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 14px; }
+  .size-btn svg { width: 20px; height: 20px; display: block; }
+  .size-btn.spinning svg { animation: mv-spin 0.9s linear infinite; }
+  #sizeDown { font-size: 14px; }
+  #sizeUp { font-size: 21px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .lang-options { display: flex; flex-direction: column; gap: 2px; }
+  .lang-row { display: flex; align-items: center; gap: 6px; }
+  .lang-row .lang-option { flex: 1; min-width: 0; }
+  .move-btn { width: 40px; height: 36px; padding: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .move-btn[hidden] { display: none; }
+  .move-btn:disabled { opacity: 0.3; cursor: default; }
+  .move-btn svg { width: 18px; height: 18px; display: block; }
   .lang-option { display: flex; align-items: center; gap: 9px; font-size: 14px; padding: 7px 2px; cursor: pointer; color: var(--ink); }
   .lang-option input { width: 18px; height: 18px; margin: 0; flex-shrink: 0; accent-color: var(--app-blue); cursor: pointer; }
   .settings-foot { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--hairline); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -529,27 +542,22 @@
   <div class="topbar">
     <a href="../index.html" class="backlink">← All weeks</a>
     <div class="top-actions">
-      <button class="top-btn" id="refreshBtn" title="Check for new passage" aria-label="Check for new passage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.13-9.36L23 10"></path></svg></button>
-      <button class="top-btn" id="themeBtn" title="Switch theme" aria-label="Switch between light and dark theme"></button>
-      <button class="top-btn" id="settingsBtn" title="Choose translations" aria-label="Choose which translations to show" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button>
+      <button class="top-btn" id="settingsBtn" title="Settings" aria-label="Open settings" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button>
     </div>
   </div>
 
   <div class="settings-panel" id="settingsPanel">
-    <div class="app-tools" id="appTools">
-      <button type="button" id="themeBtn2">Switch theme</button>
-      <button type="button" id="refreshBtn2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.13-9.36L23 10"></path></svg><span>Check for new passage</span></button>
-    </div>
-    <h2>Text size</h2>
-    <p class="hint">Changes the verse text right away.</p>
-    <div class="size-row">
+    <div class="tools-row">
       <button class="size-btn" id="sizeDown" type="button" aria-label="Smaller text">A&minus;</button>
-      <span class="size-label" id="sizeLabel" aria-live="polite">Medium</span>
       <button class="size-btn" id="sizeUp" type="button" aria-label="Larger text">A+</button>
+      <span class="sr-only" id="sizeLabel" aria-live="polite">Medium</span>
+      <span class="gap"></span>
+      <button class="size-btn" id="themeBtn" type="button" title="Switch theme" aria-label="Switch between light and dark theme"></button>
+      <button class="size-btn" id="refreshBtn" type="button" title="Check for new passage" aria-label="Check for new passage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.13-9.36L23 10"></path></svg></button>
     </div>
     <div id="weekSettings">
     <h2>Translations to show</h2>
-    <p class="hint">Tap Save to keep your choice on this device. Sharing includes only the translations you have selected.</p>
+    <p class="hint">Tick the translations to show and use the arrows to set their order. Tap Save to keep your choice on this device. Sharing follows this order.</p>
     <div class="lang-options" id="langOptions"></div>
     <p class="hint need-one" id="needOne" hidden>Select at least one translation.</p>
     <div class="settings-foot">
@@ -605,60 +613,123 @@
    WEEKLY DATA — edit this block each week, nothing else.
    ========================================================= */
 const WEEK = {
-  dates: "Dec 13–19",
-  ref: "2 Timothy 1:7",
+  dates: "Dec 20–26",
+  ref: "1 Peter 5:6-7",
   versions: [
     {
-      key: "main",
-      label: "2 Timothy 1:7",
-      ref: "2 Timothy 1:7",
+      key: "full",
+      label: "Full Version",
+      ref: "1 Peter 5:6-7",
       verses: {
         nkjv: {
-          ref: "2 Timothy 1:7",
+          ref: "1 Peter 5:6-7",
           lines: [
-            `For God has not given us a spirit of fear, but of power and of love and of a sound mind.`
+            `Therefore humble yourselves under the mighty hand of God, that He may exalt you in due time,`,
+            `casting all your care upon Him, for He cares for you.`
           ]
         },
         esv: {
-          ref: "2 Timothy 1:7",
+          ref: "1 Peter 5:6-7",
           lines: [
-            `For God gave us a spirit not of fear but of power and love and self-control.`
+            `Humble yourselves, therefore, under the mighty hand of God so that at the proper time He may exalt you,`,
+            `casting all your anxieties on Him, because He cares for you.`
           ]
         },
         ta: {
-          ref: "2 தீமோத்தேயு 1:7",
+          ref: "1 பேதுரு 5:6-7",
           lines: [
-            `தேவன் நமக்குப் பயமுள்ள ஆவியைக் கொடாமல், பலமும் அன்பும் தெளிந்த புத்தியுமுள்ள ஆவியையே கொடுத்திருக்கிறார்.`
+            `ஆகையால், ஏற்றகாலத்திலே தேவன் உங்களை உயர்த்தும்படிக்கு, அவருடைய பலத்த கைக்குள் அடங்கியிருங்கள்.`,
+            `அவர் உங்களை விசாரிக்கிறவரானபடியால், உங்கள் கவலைகளையெல்லாம் அவர்மேல் வைத்துவிடுங்கள்.`
           ]
         },
         ml: {
-          ref: "2 തിമൊഥെയൊസ് 1:7",
+          ref: "1 പത്രൊസ് 5:6-7",
           lines: [
-            `ഭീരുത്വത്തിന്റെ ആത്മാവിനെ അല്ല, ശക്തിയുടെയും സ്നേഹത്തിന്റെയും സുബോധത്തിന്റെയും ആത്മാവിനെയത്രേ ദൈവം നമുക്കു തന്നത്.`
+            `അതുകൊണ്ട് അവൻ തക്കസമയത്തു നിങ്ങളെ ഉയർത്തുവാൻ ദൈവത്തിന്റെ ബലമുള്ള കൈക്കീഴെ താണിരിപ്പിൻ.`,
+            `അവൻ നിങ്ങൾക്കായി കരുതുന്നതാകയാൽ നിങ്ങളുടെ സകല ചിന്താകുലവും അവന്റെമേൽ ഇട്ടുകൊൾവിൻ.`
           ]
         },
         hi: {
-          ref: "2 तीमुथियुस 1:7",
+          ref: "1 पतरस 5:6-7",
           lines: [
-            `क्योंकि परमेश्‍वर ने हमें भय की नहीं पर सामर्थ्य और प्रेम और संयम की आत्मा दी है।`
+            `इसलिये परमेश्‍वर के बलवन्त हाथ के नीचे दीनता से रहो, जिस से वह तुम्हें उचित समय पर बढ़ाए।`,
+            `अपनी सारी चिन्ता उसी पर डाल दो, क्योंकि उसको तुम्हारा ध्यान है।`
           ]
         },
         te: {
-          ref: "2 తిమోతికి 1:7",
+          ref: "1 పేతురు 5:6-7",
           lines: [
-            `దేవుడు మనకు శక్తియు ప్రేమయు, ఇంద్రియ నిగ్రహమునుగల ఆత్మనే యిచ్చెను గాని పిరికితనముగల ఆత్మ నియ్యలేదు.`
+            `దేవుడు తగిన సమయమందు మిమ్మును హెచ్చించునట్లు ఆయన బలిప్ఠమైన చేతిక్రింద దీనమనస్కులై యుండుడి.`,
+            `ఆయన మిమ్మునుగూర్చి చింతించుచున్నాడు గనుక మీ చింత యావత్తు ఆయనమీద వేయుడి.`
           ]
         },
         kn: {
-          ref: "2 ತಿಮೊಥೆಯನಿಗೆ 1:7",
+          ref: "1 ಪೇತ್ರನು 5:6-7",
           lines: [
-            `ದೇವರು ನಮಗೆ ಕೊಟ್ಟಿರುವ ಆತ್ಮವು ಬಲ ಪ್ರೀತಿ ಶಿಕ್ಷಣಗಳ ಆತ್ಮವೇ ಹೊರತು ಹೇಡಿತನದ ಆತ್ಮವಲ್ಲ.`
+            `ಹೀಗಿರುವದರಿಂದ ದೇವರ ತ್ರಾಣವುಳ್ಳ ಹಸ್ತದ ಕೆಳಗೆ ನಿಮ್ಮನ್ನು ತಗ್ಗಿಸಿಕೊಳ್ಳಿರಿ; ಆತನು ತಕ್ಕ ಕಾಲದಲ್ಲಿ ನಿಮ್ಮನ್ನು ಮೇಲಕ್ಕೆ ತರುವನು.`,
+            `ನಿಮ್ಮ ಚಿಂತೆಯನ್ನೆಲ್ಲಾ ಆತನ ಮೇಲೆ ಹಾಕಿರಿ, ಆತನು ನಿಮಗೋಸ್ಕರ ಚಿಂತಿಸುತ್ತಾನೆ.`
           ]
         },
         or: {
-          ref: "2 ତୀମଥି 1:7",
+          ref: "1 ପିତର 5:6-7",
           lines: [
-            `କାରଣ ଈଶ୍ଵର ଆମ୍ଭମାନଙ୍କୁ ଭୀରୁତାର ଆତ୍ମା ଦେଇ ନାହାନ୍ତି, ମାତ୍ର ଶକ୍ତି, ପ୍ରେମ ଓ ସୁବୁଦ୍ଧିର ଆତ୍ମା ଦେଇଅଛନ୍ତି।`
+            `ଅତଏବ, ଈଶ୍ଵରଙ୍କ ବଳବ; ହସ୍ତ ତଳେ ଆପଣା ଆପଣାକୁ ନତ କର, ଯେପରି ସେ ତୁମ୍ଭମାନଙ୍କୁ ଯଥା-ସମୟରେ ଉନ୍ନତ କରିବେ;`,
+            `ତୁମ୍ଭମାନଙ୍କ ସମସ୍ତ ଚିନ୍ତାର ଭାର ତାହାଙ୍କ ଉପରେ ପକାଅ, କାରଣ ସେ ତୁମ୍ଭମାନଙ୍କ ନିମନ୍ତେ ଚିନ୍ତା କରନ୍ତି।`
+          ]
+        }
+      }
+    },
+    {
+      key: "easy",
+      label: "Easy Version",
+      ref: "1 Peter 5:7",
+      verses: {
+        nkjv: {
+          ref: "1 Peter 5:7",
+          lines: [
+            `Cast all your care upon Him, for He cares for you.`
+          ]
+        },
+        esv: {
+          ref: "1 Peter 5:7",
+          lines: [
+            `Cast all your anxieties on Him, because He cares for you.`
+          ]
+        },
+        ta: {
+          ref: "1 பேதுரு 5:7",
+          lines: [
+            `அவர் உங்களை விசாரிக்கிறவரானபடியால், உங்கள் கவலைகளையெல்லாம் அவர்மேல் வைத்துவிடுங்கள்.`
+          ]
+        },
+        ml: {
+          ref: "1 പത്രൊസ് 5:7",
+          lines: [
+            `അവൻ നിങ്ങൾക്കായി കരുതുന്നതാകയാൽ നിങ്ങളുടെ സകല ചിന്താകുലവും അവന്റെമേൽ ഇട്ടുകൊൾവിൻ.`
+          ]
+        },
+        hi: {
+          ref: "1 पतरस 5:7",
+          lines: [
+            `अपनी सारी चिन्ता उसी पर डाल दो, क्योंकि उसको तुम्हारा ध्यान है।`
+          ]
+        },
+        te: {
+          ref: "1 పేతురు 5:7",
+          lines: [
+            `ఆయన మిమ్మునుగూర్చి చింతించుచున్నాడు గనుక మీ చింత యావత్తు ఆయనమీద వేయుడి.`
+          ]
+        },
+        kn: {
+          ref: "1 ಪೇತ್ರನು 5:7",
+          lines: [
+            `ನಿಮ್ಮ ಚಿಂತೆಯನ್ನೆಲ್ಲಾ ಆತನ ಮೇಲೆ ಹಾಕಿರಿ, ಆತನು ನಿಮಗೋಸ್ಕರ ಚಿಂತಿಸುತ್ತಾನೆ.`
+          ]
+        },
+        or: {
+          ref: "1 ପିତର 5:7",
+          lines: [
+            `ତୁମ୍ଭମାନଙ୍କ ସମସ୍ତ ଚିନ୍ତାର ଭାର ତାହାଙ୍କ ଉପରେ ପକାଅ, କାରଣ ସେ ତୁମ୍ଭମାନଙ୍କ ନିମନ୍ତେ ଚିନ୍ତା କରନ୍ତି।`
           ]
         }
       }
@@ -1173,15 +1244,6 @@ function applyTheme(theme) {
   themeBtn.title = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', theme === 'dark' ? '#1E2328' : '#EAF3FB');
-  syncThemeBtn2(theme);
-}
-// Settings copy of the theme button (installed app). A failure here never affects the page.
-function syncThemeBtn2(theme) {
-  try {
-    var b = document.getElementById('themeBtn2');
-    if (!b) return;
-    b.innerHTML = (theme === 'dark' ? SUN_ICON : MOON_ICON) + '<span>' + (theme === 'dark' ? 'Light theme' : 'Dark theme') + '</span>';
-  } catch (e) {}
 }
 applyTheme(currentTheme());
 themeBtn.addEventListener('click', () => {
@@ -1189,17 +1251,17 @@ themeBtn.addEventListener('click', () => {
   applyTheme(next);
   LS.set('mv-theme', next);
 });
-try { document.getElementById('themeBtn2').addEventListener('click', function () { themeBtn.click(); }); } catch (e) {}
 
 // ----- Verse text size (saved per device; 1 = Medium is the default) -----
 try {
-  const SIZE_NAMES = ['Small', 'Medium', 'Large', 'Extra large'];
+  const SIZE_NAMES = ['Small', 'Medium', 'Large'];
   const sizeDown = document.getElementById('sizeDown');
   const sizeUp = document.getElementById('sizeUp');
   const sizeLabel = document.getElementById('sizeLabel');
   let sizeIdx = 1;
   const savedSize = LS.get('mv-size');
-  if (savedSize === '0' || savedSize === '1' || savedSize === '2' || savedSize === '3') sizeIdx = parseInt(savedSize, 10);
+  if (savedSize === '0' || savedSize === '1' || savedSize === '2') sizeIdx = parseInt(savedSize, 10);
+  else if (savedSize === '3') sizeIdx = 2; // the old Extra large is now Large
   function showSize() {
     document.documentElement.setAttribute('data-vsize', String(sizeIdx));
     sizeLabel.textContent = SIZE_NAMES[sizeIdx];
@@ -1224,7 +1286,7 @@ function loadVisibleLangs() {
   try {
     const raw = LS.get('mv-langs');
     if (raw) {
-      const valid = JSON.parse(raw).filter(k => ALL_LANGS.indexOf(k) !== -1);
+      const valid = JSON.parse(raw).filter((k, i, a) => ALL_LANGS.indexOf(k) !== -1 && a.indexOf(k) === i);
       if (valid.length) return valid;
     }
   } catch (e) {}
@@ -1237,9 +1299,23 @@ function applyLangVisibility() {
     block.style.display = isLangVisible(block.dataset.lang) ? '' : 'none';
   });
 }
+// The saved list (mv-langs) is the ticked translations in the order the reader chose.
+function applyLangOrder() {
+  try {
+    const order = visibleLangs.concat(ALL_LANGS.filter(k => visibleLangs.indexOf(k) === -1));
+    document.querySelectorAll('#panels .card').forEach(card => {
+      const foot = card.querySelector('.card-foot');
+      order.forEach(k => {
+        const block = card.querySelector('.lang-block[data-lang="' + k + '"]');
+        if (block) card.insertBefore(block, foot);
+      });
+    });
+  } catch (e) { console.warn('Could not apply the translation order:', e); }
+}
 function saveVisibleLangs() {
   LS.set('mv-langs', JSON.stringify(visibleLangs));
   stopAllVoicesExcept(null); // don't keep reading a translation that was just hidden
+  applyLangOrder();
   applyLangVisibility();
 }
 
@@ -1248,7 +1324,13 @@ const settingsBtn = document.getElementById('settingsBtn');
 const settingsPanel = document.getElementById('settingsPanel');
 const doneBtn = document.getElementById('doneBtn');
 const needOneEl = document.getElementById('needOne');
+const UP_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 15 12 9 18 15"></polyline></svg>';
+const DOWN_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>';
+const langRows = {};
 ALL_LANGS.forEach(key => {
+  const row = document.createElement('div');
+  row.className = 'lang-row';
+  row.dataset.key = key;
   const label = document.createElement('label');
   label.className = 'lang-option';
   const cb = document.createElement('input');
@@ -1259,10 +1341,83 @@ ALL_LANGS.forEach(key => {
   name.textContent = LANG_META[key].tag;
   label.appendChild(cb);
   label.appendChild(name);
-  langOptionsEl.appendChild(label);
-  cb.addEventListener('change', syncPanelState);
+  row.appendChild(label);
+  const up = document.createElement('button');
+  up.type = 'button';
+  up.className = 'move-btn';
+  up.innerHTML = UP_ICON;
+  up.title = 'Move up';
+  up.setAttribute('aria-label', 'Move ' + LANG_META[key].tag + ' up');
+  const down = document.createElement('button');
+  down.type = 'button';
+  down.className = 'move-btn';
+  down.innerHTML = DOWN_ICON;
+  down.title = 'Move down';
+  down.setAttribute('aria-label', 'Move ' + LANG_META[key].tag + ' down');
+  row.appendChild(up);
+  row.appendChild(down);
+  langOptionsEl.appendChild(row);
+  langRows[key] = { row: row, cb: cb, up: up, down: down };
+  cb.addEventListener('change', () => { placeRow(key); syncPanelState(); });
+  up.addEventListener('click', () => moveRow(key, -1, up));
+  down.addEventListener('click', () => moveRow(key, 1, down));
 });
-// Ticking boxes only changes the panel. The page and the saved choice change when Save is tapped.
+// Rows: the ticked translations come first, in the reader's order; unticked ones follow in the usual order.
+function rowTicked(r) { return langRows[r.dataset.key].cb.checked; }
+function refreshMoveButtons() {
+  try {
+    const rows = Array.from(langOptionsEl.children);
+    const ticked = rows.filter(rowTicked);
+    rows.forEach(r => {
+      const o = langRows[r.dataset.key];
+      const on = o.cb.checked;
+      o.up.hidden = !on;
+      o.down.hidden = !on;
+      o.up.disabled = !on || ticked[0] === r;
+      o.down.disabled = !on || ticked[ticked.length - 1] === r;
+    });
+  } catch (e) {}
+}
+// Ticking sends a row to the bottom of the ticked group; unticking sends it back to its usual place.
+function placeRow(key) {
+  try {
+    const row = langRows[key].row;
+    const on = langRows[key].cb.checked;
+    langOptionsEl.removeChild(row);
+    const rows = Array.from(langOptionsEl.children);
+    if (on) {
+      let last = null;
+      rows.forEach(r => { if (rowTicked(r)) last = r; });
+      langOptionsEl.insertBefore(row, last ? last.nextSibling : langOptionsEl.firstChild);
+    } else {
+      const mine = ALL_LANGS.indexOf(key);
+      let before = null;
+      for (let i = 0; i < rows.length; i++) {
+        if (!rowTicked(rows[i]) && ALL_LANGS.indexOf(rows[i].dataset.key) > mine) { before = rows[i]; break; }
+      }
+      langOptionsEl.insertBefore(row, before);
+    }
+  } catch (e) {}
+  refreshMoveButtons();
+}
+function moveRow(key, step, btn) {
+  try {
+    const row = langRows[key].row;
+    const other = step < 0 ? row.previousElementSibling : row.nextElementSibling;
+    if (!other || !rowTicked(other)) return;
+    if (step < 0) langOptionsEl.insertBefore(row, other);
+    else langOptionsEl.insertBefore(other, row);
+    refreshMoveButtons();
+    const keep = btn.disabled ? (step < 0 ? langRows[key].down : langRows[key].up) : btn;
+    try { keep.focus(); } catch (e) {}
+  } catch (e) {}
+}
+function layoutRows() {
+  const order = visibleLangs.concat(ALL_LANGS.filter(k => visibleLangs.indexOf(k) === -1));
+  order.forEach(k => { if (langRows[k]) langOptionsEl.appendChild(langRows[k].row); });
+  refreshMoveButtons();
+}
+// Ticking boxes or moving rows only changes the panel. The page and the saved choice change when Save is tapped.
 function panelChecked() {
   return Array.from(langOptionsEl.querySelectorAll('input')).filter(i => i.checked).map(i => i.value);
 }
@@ -1272,7 +1427,8 @@ function syncPanelState() {
   needOneEl.hidden = !none;
 }
 function resetPanelToSaved() {
-  langOptionsEl.querySelectorAll('input').forEach(i => { i.checked = isLangVisible(i.value); });
+  ALL_LANGS.forEach(k => { langRows[k].cb.checked = isLangVisible(k); });
+  layoutRows();
   syncPanelState();
 }
 function setPanelOpen(open) {
@@ -1281,15 +1437,18 @@ function setPanelOpen(open) {
   settingsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
 }
 function setAllPanelBoxes(on) {
-  langOptionsEl.querySelectorAll('input').forEach(i => { i.checked = on; });
+  ALL_LANGS.forEach(k => {
+    const cb = langRows[k].cb;
+    if (cb.checked !== on) { cb.checked = on; placeRow(k); }
+  });
   syncPanelState();
 }
 document.getElementById('selectAllBtn').addEventListener('click', () => setAllPanelBoxes(true));
 document.getElementById('deselectAllBtn').addEventListener('click', () => setAllPanelBoxes(false));
 doneBtn.addEventListener('click', () => {
-  const checked = panelChecked();
+  const checked = panelChecked();   // in the order shown in the panel
   if (checked.length === 0) return;
-  visibleLangs = ALL_LANGS.filter(k => checked.indexOf(k) !== -1);
+  visibleLangs = checked;
   saveVisibleLangs();
   setPanelOpen(false);
   showToast('Saved');
@@ -1299,7 +1458,9 @@ settingsBtn.addEventListener('click', () => setPanelOpen(!settingsPanel.classLis
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && settingsPanel.classList.contains('open')) setPanelOpen(false);
 });
+layoutRows();
 syncPanelState();
+applyLangOrder();
 applyLangVisibility();
 
 // ----- "Check for new passage" -----
@@ -1307,13 +1468,9 @@ const refreshBtn = document.getElementById('refreshBtn');
 // Archived weeks are copies of this file. Only the real weeks/current.html may refresh itself or be saved offline.
 const IS_CURRENT_PAGE = /\/weeks\/current\.html$/.test(location.pathname);
 // App version shown in Settings. Keep it the same as APP_VERSION in sw.js (a test checks this).
-const APP_VERSION = '1.7.0';
+const APP_VERSION = '1.8.0';
 document.getElementById('appVersion').textContent = 'MemoryVerse · Version ' + APP_VERSION;
 if (!IS_CURRENT_PAGE) refreshBtn.style.display = 'none';
-try { if (!IS_CURRENT_PAGE) document.getElementById('refreshBtn2').style.display = 'none'; } catch (e) {}
-function setRefreshBusy(on) {
-  try { document.getElementById('refreshBtn2').classList.toggle('spinning', on); } catch (e) {}
-}
 async function checkForNewPassage() {
   if (!IS_CURRENT_PAGE) return;
   if (refreshBtn.classList.contains('spinning')) return;
@@ -1322,7 +1479,6 @@ async function checkForNewPassage() {
     return;
   }
   refreshBtn.classList.add('spinning');
-  setRefreshBusy(true);
   try {
     const pageUrl = location.href.split('#')[0].split('?')[0];
     // the mv-refresh parameter tells the service worker to skip its cache and go to the network
@@ -1346,11 +1502,9 @@ async function checkForNewPassage() {
     showToast("Couldn't check right now \u2014 showing the last saved passage");
   } finally {
     refreshBtn.classList.remove('spinning');
-    setRefreshBusy(false);
   }
 }
 refreshBtn.addEventListener('click', checkForNewPassage);
-try { document.getElementById('refreshBtn2').addEventListener('click', checkForNewPassage); } catch (e) {}
 
 // ----- "Install as app" banner -----
 // Chrome only offers installing when the app is installable and not already installed, so the banner
