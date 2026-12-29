@@ -10,7 +10,7 @@
 (function () {
   try {
     var t = localStorage.getItem('mv-theme');
-    if (!t) { t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'; }
+    if (t !== 'light' && t !== 'dark') { t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'; }
     document.documentElement.setAttribute('data-theme', t);
   } catch (e) {}
   try {
@@ -552,7 +552,7 @@
       <button class="size-btn" id="sizeUp" type="button" aria-label="Larger text">A+</button>
       <span class="sr-only" id="sizeLabel" aria-live="polite">Medium</span>
       <span class="gap"></span>
-      <button class="size-btn" id="themeBtn" type="button" title="Switch theme" aria-label="Switch between light and dark theme"></button>
+      <button class="size-btn" id="themeBtn" type="button" title="Theme" aria-label="Theme"></button>
       <button class="size-btn" id="refreshBtn" type="button" title="Check for new passage" aria-label="Check for new passage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.13-9.36L23 10"></path></svg></button>
     </div>
     <div id="weekSettings">
@@ -1238,27 +1238,43 @@ const LS = {
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 };
 
-// ----- Theme (light / dark) -----
+// ----- Theme (light / device / dark) -----
 const themeBtn = document.getElementById('themeBtn');
 const SUN_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>`;
 const MOON_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
 
-function currentTheme() {
-  return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+// The saved choice (mv-theme) is 'light', 'dark' or 'system' (follow the device). Nothing saved = follow the device.
+const DEVICE_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"></path></svg>`;
+const THEME_NAMES = { light: 'Light', system: 'Device', dark: 'Dark' };
+const THEME_NEXT = { light: 'system', system: 'dark', dark: 'light' };
+let themePref = (function () { const p = LS.get('mv-theme'); return (p === 'light' || p === 'dark') ? p : 'system'; })();
+function systemTheme() {
+  try { return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'; }
+  catch (e) { return 'light'; }
 }
+function effectiveTheme() { return themePref === 'system' ? systemTheme() : themePref; }
 function applyTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
-  themeBtn.innerHTML = theme === 'dark' ? SUN_ICON : MOON_ICON;
-  themeBtn.title = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+  themeBtn.innerHTML = themePref === 'dark' ? MOON_ICON : (themePref === 'light' ? SUN_ICON : DEVICE_ICON);
+  themeBtn.title = 'Theme: ' + THEME_NAMES[themePref] + ' (tap to change)';
+  themeBtn.setAttribute('aria-label', 'Theme: ' + THEME_NAMES[themePref] + '. Tap to change.');
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', theme === 'dark' ? '#1E2328' : '#EAF3FB');
 }
-applyTheme(currentTheme());
+applyTheme(effectiveTheme());
 themeBtn.addEventListener('click', () => {
-  const next = currentTheme() === 'dark' ? 'light' : 'dark';
-  applyTheme(next);
-  LS.set('mv-theme', next);
+  themePref = THEME_NEXT[themePref] || 'system';
+  LS.set('mv-theme', themePref);
+  applyTheme(effectiveTheme());
+  showToast('Theme: ' + THEME_NAMES[themePref]);
 });
+// On "Device", follow the phone when it switches between day and night. A failure here never affects the page.
+try {
+  const themeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+  const onSystemTheme = () => { if (themePref === 'system') applyTheme(systemTheme()); };
+  if (themeQuery.addEventListener) themeQuery.addEventListener('change', onSystemTheme);
+  else if (themeQuery.addListener) themeQuery.addListener(onSystemTheme);
+} catch (e) {}
 
 // ----- Verse text size (saved per device; 1 = Medium is the default) -----
 try {
@@ -1476,7 +1492,7 @@ const refreshBtn = document.getElementById('refreshBtn');
 // Archived weeks are copies of this file. Only the real weeks/current.html may refresh itself or be saved offline.
 const IS_CURRENT_PAGE = /\/weeks\/current\.html$/.test(location.pathname);
 // App version shown in Settings. Keep it the same as APP_VERSION in sw.js (a test checks this).
-const APP_VERSION = '1.8.0';
+const APP_VERSION = '1.9.0';
 document.getElementById('appVersion').textContent = 'MemoryVerse · Version ' + APP_VERSION;
 if (!IS_CURRENT_PAGE) refreshBtn.style.display = 'none';
 async function checkForNewPassage() {
